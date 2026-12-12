@@ -2,11 +2,11 @@
 
 import { useState } from 'react'
 import Link from '@/components/Link'
+import SearchButton from '@/components/SearchButton'
 
 const nav = [
   { href: '/#servicios', label: 'Servicios' },
   { href: '/#trabajo', label: 'Trabajo' },
-  { href: '/#proceso', label: 'Proceso' },
   { href: '/#stack', label: 'Stack' },
   { href: '/blog', label: 'Blog' },
 ]
@@ -30,6 +30,7 @@ export default function SiteHeader() {
               </li>
             ))}
           </ul>
+          <SearchButton />
           <Link
             href="/#contacto"
             className="hidden bg-[#161513] px-4 py-2.5 text-sm font-medium text-[#f3efe6] hover:opacity-90 md:inline-flex"

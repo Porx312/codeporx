@@ -1,6 +1,9 @@
 export const githubUrl = 'https://github.com/Porx312'
-export const threadsUrl = 'https://www.threads.net/porxd3'
 export const projectdUrl = 'https://projectd.space'
+export const contactEmail = 'gregoriowhite333@gmail.com'
+
+// Discord username given by Porx. There is no public profile URL for a handle.
+export const discordHandle = 'porxd_'
 
 export const services = [
   {
@@ -68,34 +71,6 @@ export const services = [
     forWhom: 'Quien quiere sacar un producto, no encargar solo una página.',
   },
 ] as const
-
-export const serviceOptions = [
-  ...services.map((service) => service.title),
-  'Todavía no lo tengo claro',
-]
-
-export const processSteps = [
-  {
-    number: '01',
-    title: 'Conversación',
-    text: 'Qué vendes, a quién y qué tiene que pasar después del clic. Sin esto, la página y la campaña se construyen a ciegas.',
-  },
-  {
-    number: '02',
-    title: 'Alcance',
-    text: 'Qué entra, qué no entra y cómo se entrega. El precio se cierra en la propuesta, según ese alcance.',
-  },
-  {
-    number: '03',
-    title: 'Construcción',
-    text: 'Web, producto, campañas, SEO, embudo, Discord o servidor. Una pieza o varias, con el mismo criterio.',
-  },
-  {
-    number: '04',
-    title: 'Publicación',
-    text: 'Despliegue, medición y el siguiente ajuste. Lo que se entrega tiene que estar en producción, no en un archivo.',
-  },
-]
 
 export type LogoTool = {
   name: string
@@ -174,24 +149,4 @@ export const projectdPoints = [
   'Rankings y batallas entre pilotos',
   'Análisis de trazadas',
   'Servidor con rotación de mapas',
-]
-
-export const otherWork = [
-  'Landing pages vendidas, pensadas para conversión.',
-  'Campañas de Meta Ads ya gestionadas.',
-  'SEO aplicado en proyectos y explicado en el blog.',
-  'Embudos de venta y automatizaciones.',
-  'Bots de Discord y gestión de servidores.',
-  'Productos construidos de punta a punta. ProjectD es el que está público.',
-]
-
-export const writing = [
-  {
-    href: '/blog/que-es-el-seo-y-para-que-sirve',
-    title: 'Qué es el SEO y para qué sirve',
-  },
-  {
-    href: '/blog/tutoriales/como-crear-landing-page-para-conversiones',
-    title: 'Cómo crear una landing page para conversiones',
-  },
 ]
