@@ -4,17 +4,16 @@ import siteMetadata from '@/data/siteMetadata'
 import HireForm from '@/components/freelance/HireForm'
 import SiteHeader from '@/components/freelance/SiteHeader'
 import {
-  aiTools,
   githubUrl,
   otherWork,
   processSteps,
   projectdPoints,
   projectdUrl,
   services,
-  stackGroups,
   threadsUrl,
   writing,
 } from '@/data/freelance'
+import ToolLogos from '@/components/freelance/ToolLogos'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -308,50 +307,7 @@ export default function FreelanceHome() {
             <h2 className="mt-6 max-w-3xl font-serif text-4xl leading-tight tracking-tight md:text-6xl">
               Con lo que construyo y con lo que lo dejo publicado.
             </h2>
-            <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-              {stackGroups.map((group) => (
-                <div key={group.title}>
-                  <h3 className="text-xs uppercase tracking-[0.18em] text-[#6d675d]">
-                    {group.title}
-                  </h3>
-                  <ul className="mt-4 space-y-2">
-                    {group.items.map((item) => (
-                      <li key={item} className="font-serif text-2xl tracking-tight">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="ia" className="scroll-mt-24 border-t border-[#ddd6c8]">
-          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <Eyebrow>Flujo con IA</Eyebrow>
-                <h2 className="mt-6 font-serif text-4xl leading-tight tracking-tight md:text-5xl">
-                  Las uso cada día. El criterio del encargo sigue siendo mío.
-                </h2>
-              </div>
-              <div className="lg:col-span-7">
-                <p className="text-lg leading-relaxed text-[#4f4a43]">
-                  Grok Bot, Grok Build en Cursor, ChatGPT, Gemini y Claude forman parte del día a
-                  día: pasar de la idea al borrador, revisar código, contrastar enfoques y dejar
-                  listo lo que se publica. La herramienta acelera. La oferta, el alcance y lo que
-                  sale a producción los decido yo.
-                </p>
-                <ul className="mt-8 divide-y divide-[#ddd6c8] border-y border-[#ddd6c8]">
-                  {aiTools.map((tool) => (
-                    <li key={tool} className="py-4 font-serif text-2xl tracking-tight">
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <ToolLogos />
           </div>
         </section>
 

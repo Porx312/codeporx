@@ -97,26 +97,77 @@ export const processSteps = [
   },
 ]
 
-export const stackGroups = [
+export type LogoTool = {
+  name: string
+  label?: string
+  caption?: string
+  src?: string
+  monogram?: string
+  hex: string
+}
+
+// SVGs are Simple Icons 16.40.0 (CC0-1.0), stored in public/icons/stack.
+// Monograms are original letter marks: no current permissive logo was available.
+export const logoGroups: {
+  id: string
+  title: string
+  tools: LogoTool[]
+}[] = [
   {
-    title: 'Web',
-    items: ['TypeScript', 'JavaScript', 'Next.js', 'Node.js', 'HTML', 'CSS', 'Tailwind'],
+    id: 'lenguajes',
+    title: 'Lenguajes y frameworks',
+    tools: [
+      { name: 'TypeScript', src: '/icons/stack/typescript.svg', hex: '3178C6' },
+      { name: 'JavaScript', src: '/icons/stack/javascript.svg', hex: 'F7DF1E' },
+      { name: 'Next.js', src: '/icons/stack/nextdotjs.svg', hex: '000000' },
+      { name: 'Node.js', src: '/icons/stack/nodedotjs.svg', hex: '5FA04E' },
+      { name: 'Tailwind', src: '/icons/stack/tailwindcss.svg', hex: '06B6D4' },
+      { name: 'CSS', src: '/icons/stack/css.svg', hex: '663399' },
+      { name: 'HTML', src: '/icons/stack/html5.svg', hex: 'E34F26' },
+    ],
   },
   {
-    title: 'Producto',
-    items: ['Convex', 'Clerk', 'Stripe', 'Dokploy'],
+    id: 'backend',
+    title: 'Backend e infraestructura',
+    tools: [
+      { name: 'Convex', src: '/icons/stack/convex.svg', hex: 'EE342F' },
+      { name: 'Clerk', src: '/icons/stack/clerk.svg', hex: '6C47FF' },
+      { name: 'Stripe', src: '/icons/stack/stripe.svg', hex: '635BFF' },
+      { name: 'Dokploy', monogram: 'Dk', hex: '161513' },
+      { name: 'Linux', src: '/icons/stack/linux.svg', hex: 'FCC624' },
+      {
+        name: 'S3',
+        label: 'S3, Amazon Web Services',
+        caption: 'AWS',
+        monogram: 'S3',
+        hex: 'FF9900',
+      },
+      { name: 'Redis', src: '/icons/stack/redis.svg', hex: 'FF4438' },
+    ],
   },
   {
-    title: 'Infraestructura',
-    items: ['Linux', 'VPS', 'S3', 'Redis'],
+    id: 'herramientas',
+    title: 'Herramientas',
+    tools: [{ name: 'Figma', src: '/icons/stack/figma.svg', hex: 'F24E1E' }],
   },
   {
-    title: 'Diseño',
-    items: ['Figma'],
+    id: 'ia',
+    title: 'IA',
+    tools: [
+      { name: 'Grok Bot', label: 'Grok Bot, xAI', monogram: 'xAI', hex: '161513' },
+      {
+        name: 'Grok Build',
+        label: 'Grok Build, Cursor IDE',
+        caption: 'Cursor IDE',
+        src: '/icons/stack/cursor.svg',
+        hex: '000000',
+      },
+      { name: 'ChatGPT', label: 'ChatGPT, OpenAI', monogram: 'GPT', hex: '10A37F' },
+      { name: 'Gemini', src: '/icons/stack/googlegemini.svg', hex: '8E75B2' },
+      { name: 'Claude', label: 'Claude, Anthropic', src: '/icons/stack/claude.svg', hex: 'D97757' },
+    ],
   },
 ]
-
-export const aiTools = ['Grok Bot', 'Grok Build (Cursor IDE)', 'ChatGPT', 'Gemini', 'Claude']
 
 export const projectdPoints = [
   'Biblioteca de circuitos compartida por la comunidad',
