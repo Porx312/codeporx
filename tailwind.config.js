@@ -22,7 +22,8 @@ module.exports = {
         14: '3.5rem',
       },
       fontFamily: {
-        sans: ['var(--font-space-grotesk)', ...fontFamily.sans],
+        sans: ['var(--font-sans)', ...fontFamily.sans],
+        serif: ['var(--font-serif)', ...fontFamily.serif],
       },
       colors: {
         primary: colors.red,
@@ -75,14 +76,12 @@ module.exports = {
   plugins: [
     require('@tailwindcss/forms'),
     require('@tailwindcss/typography'),
-    ({ addBase, theme }) => {
+    ({ addBase }) => {
       addBase({
-        'a, button': {
-          outlineColor: theme('colors.red.500'),
+        'a, button, input, textarea, select, summary': {
           '&:focus-visible': {
-            outline: '2px solid',
-            borderRadius: theme('borderRadius.DEFAULT'),
-            outlineColor: theme('colors.red.500'),
+            outline: '2px solid currentColor',
+            outlineOffset: '3px',
           },
         },
       })

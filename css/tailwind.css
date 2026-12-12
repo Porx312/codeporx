@@ -187,10 +187,10 @@ input:-webkit-autofill:focus {
   background-size: var(--gap) var(--gap);
 }
 
-strong {
+.dark .prose strong {
   color: rgb(232, 232, 232) !important;
 }
 
-blockquote {
+.dark .prose blockquote {
   color: rgb(255, 0, 0) !important;
 }

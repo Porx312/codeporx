@@ -1,0 +1,5 @@
+The brand SVG files in this folder come from Simple Icons
+(https://simpleicons.org) version 16.40.0 and are licensed under CC0-1.0.
+
+Dokploy, Amazon S3, ChatGPT, and Grok are not included. Those names use
+original letter monograms drawn for this site, not the companies' logos.

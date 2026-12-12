@@ -1,18 +1,19 @@
 /** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
-  title: 'Codeporx',
-  author: 'codeporx',
-  headerTitle: 'CodePorx',
-  description: 'un blog sobre desarrollo web y tecnología',
-  language: 'es-es',
+  title: 'Porx',
+  author: 'Porx',
+  headerTitle: 'Porx',
+  description:
+    'Freelancer autodidacta. Desarrollo landing pages, web apps y SaaS, gestiono Meta Ads y SEO, y construyo embudos, bots de Discord y servidores.',
+  language: 'es',
   theme: 'dark', // system, dark or light
   siteUrl: 'https://www.codeporx.com',
   siteRepo: 'https://github.com/Porx312/codeporx',
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.jpg`,
   mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'address@yoursite.com',
-  github: 'https://github.com',
+  email: '',
+  github: 'https://github.com/Porx312',
   x: 'https://twitter.com/x',
   // twitter: 'https://twitter.com/Twitter',
   facebook: 'https://facebook.com',
@@ -22,7 +23,7 @@ const siteMetadata = {
   instagram: 'https://www.instagram.com',
   medium: 'https://medium.com',
   bluesky: 'https://bsky.app/',
-  locale: 'en-US',
+  locale: 'es-ES',
   // set to true if you want a navbar fixed to the top
   stickyNav: false,
   analytics: {

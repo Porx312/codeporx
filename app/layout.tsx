@@ -2,33 +2,49 @@ import 'css/tailwind.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
-import { Space_Grotesk } from 'next/font/google'
+import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
-import Header from '@/components/Header'
-import SectionContainer from '@/components/SectionContainer'
 import siteMetadata from '@/data/siteMetadata'
 import { Metadata } from 'next'
-const space_grotesk = Space_Grotesk({
+
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-sans',
 })
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-serif',
+})
+
+const defaultTitle = 'Porx — Freelancer de webs, campañas y producto'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    default: siteMetadata.title,
+    default: defaultTitle,
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
+  authors: [{ name: 'Porx', url: siteMetadata.github }],
+  creator: 'Porx',
   openGraph: {
-    title: siteMetadata.title,
+    title: defaultTitle,
     description: siteMetadata.description,
     url: './',
     siteName: siteMetadata.title,
-    images: [siteMetadata.socialBanner],
-    locale: 'en_US',
+    images: [
+      {
+        url: siteMetadata.socialBanner,
+        alt: 'Porx, freelancer de webs, campañas y producto',
+      },
+    ],
+    locale: 'es_ES',
     type: 'website',
   },
   alternates: {
@@ -49,7 +65,8 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: siteMetadata.title,
+    title: defaultTitle,
+    description: siteMetadata.description,
     card: 'summary_large_image',
     images: [siteMetadata.socialBanner],
   },
@@ -61,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={`${space_grotesk.variable} scroll-smooth`}
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <link
@@ -87,22 +104,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
         color="#5bbad5"
       />
-      <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+      <meta name="msapplication-TileColor" content="#f3efe6" />
+      <meta name="theme-color" content="#f3efe6" />
       <meta name="google-site-verification" content="Gk-A4Ed3U-8D4TRVP_g-o-otIW7fgeZKmi0ItFcH0hw" />
       <meta name="google-adsense-account" content="ca-pub-8242522331176450"></meta>
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-black text-white antialiased">
+      <body className="bg-[#f3efe6] text-[#161513] antialiased selection:bg-[#161513] selection:text-[#f3efe6]">
         <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
-        <SectionContainer>
-          <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-            <div className="background-pattern">
-              <Header />
-            </div>
-            <main className="mb-auto">{children}</main>
-          </SearchProvider>
-        </SectionContainer>
+        <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+          {children}
+        </SearchProvider>
       </body>
     </html>
   )
