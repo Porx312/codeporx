@@ -9,11 +9,8 @@ import Image from '@/components/Image'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
-import { Threads, Github } from '../components/social-icons/icons'
 
 const editUrl = (path) => `${siteMetadata.siteRepo}/blob/main/data/${path}`
-const discussUrl = (path) =>
-  `https://mobile.twitter.com/search?q=${encodeURIComponent(`${siteMetadata.siteUrl}/${path}`)}`
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
   weekday: 'long',
@@ -37,14 +34,14 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
   return (
     <SectionContainer>
       <ScrollTopAndComment />
-      <article className="flex items-center justify-center">
-        <div className="xl:divide-y xl:divide-gray-200 ">
+      <article className="w-full min-w-0">
+        <div className="w-full min-w-0 xl:divide-y xl:divide-gray-200">
           <header className="pt-6 xl:pb-6">
             <div className="space-y-1 text-center">
               <dl className="space-y-10">
                 <div>
                   <dt className="sr-only">Published on</dt>
-                  <dd className="text-base font-medium leading-6 text-white">
+                  <dd className="text-sm uppercase tracking-[0.16em] text-[#6d675d]">
                     <time dateTime={date}>
                       {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
                     </time>
@@ -74,13 +71,13 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                       )}
                       <dl className="whitespace-nowrap text-sm font-medium leading-5">
                         <dt className="sr-only">Name</dt>
-                        <dd className="text-gray-200 dark:text-gray-100">{author.name}</dd>
+                        <dd className="text-[#161513]">{author.name}</dd>
                         <dt className="sr-only">Twitter</dt>
                         <dd>
                           {author.twitter && (
                             <Link
                               href={author.twitter}
-                              className="text-red-500 hover:text-red-600 dark:hover:text-red-400"
+                              className="text-[#5e584f] underline underline-offset-4"
                             >
                               {author.twitter
                                 .replace('https://twitter.com/', '@')
@@ -96,19 +93,12 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               </dd>
             </dl>
             <div className="divide-y divide-gray-200 xl:col-span-3 xl:row-span-2 xl:pb-0">
-              <div className="prose prose-invert max-w-none pb-8 pt-10">{children}</div>
-              <div className="pb-6 pt-6 text-sm text-gray-200">
-                <Link href={editUrl(filePath)}>
-                  <button className="flex cursor-pointer items-center gap-2 rounded-lg bg-black px-4 py-2 text-sm font-medium text-zinc-200 transition-all duration-200 ease-in hover:bg-[#111]">
-                    <svg
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="w-6 fill-zinc-100"
-                    >
-                      <path d="M10.9,2.1c-4.6,0.5-8.3,4.2-8.8,8.7c-0.6,5,2.5,9.3,6.9,10.7v-2.3c0,0-0.4,0.1-0.9,0.1c-1.4,0-2-1.2-2.1-1.9 c-0.1-0.4-0.3-0.7-0.6-1C5.1,16.3,5,16.3,5,16.2C5,16,5.3,16,5.4,16c0.6,0,1.1,0.7,1.3,1c0.5,0.8,1.1,1,1.4,1c0.4,0,0.7-0.1,0.9-0.2 c0.1-0.7,0.4-1.4,1-1.8c-2.3-0.5-4-1.8-4-4c0-1.1,0.5-2.2,1.2-3C7.1,8.8,7,8.3,7,7.6C7,7.2,7,6.6,7.3,6c0,0,1.4,0,2.8,1.3 C10.6,7.1,11.3,7,12,7s1.4,0.1,2,0.3C15.3,6,16.8,6,16.8,6C17,6.6,17,7.2,17,7.6c0,0.8-0.1,1.2-0.2,1.4c0.7,0.8,1.2,1.8,1.2,3 c0,2.2-1.7,3.5-4,4c0.6,0.5,1,1.4,1,2.3v3.3c4.1-1.3,7-5.1,7-9.5C22,6.1,16.9,1.4,10.9,2.1z"></path>
-                    </svg>
-                    Ver En Github
-                  </button>
+              <div className="prose max-w-none pb-8 pt-10 prose-headings:font-serif prose-headings:font-normal prose-a:text-[#161513]">
+                {children}
+              </div>
+              <div className="pb-6 pt-6 text-sm">
+                <Link href={editUrl(filePath)} className="underline underline-offset-4">
+                  Ver en GitHub
                 </Link>
               </div>
               {siteMetadata.comments && (
@@ -121,9 +111,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               <div className="divide-gray-200 text-sm font-medium leading-5 dark:divide-gray-200 xl:col-start-1 xl:row-start-2 xl:divide-y">
                 {tags && (
                   <div className="py-4 xl:py-8">
-                    <h2 className="text-xs uppercase tracking-wide text-gray-200 dark:text-gray-200">
-                      Tags
-                    </h2>
+                    <h2 className="text-xs uppercase tracking-[0.16em] text-[#6d675d]">Tags</h2>
                     <div className="flex flex-wrap">
                       {tags.map((tag) => (
                         <Tag key={tag} text={tag} />
@@ -135,20 +123,20 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                   <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
                     {prev && prev.path && (
                       <div>
-                        <h2 className="text-xs uppercase tracking-wide text-gray-200 dark:text-gray-300">
-                          Anterior Articulo
+                        <h2 className="text-xs uppercase tracking-[0.16em] text-[#6d675d]">
+                          Anterior
                         </h2>
-                        <div className="text-red-500 hover:text-red-600 dark:hover:text-red-400">
+                        <div className="mt-1 text-[#161513] underline underline-offset-4">
                           <Link href={`/${prev.path}`}>{prev.title}</Link>
                         </div>
                       </div>
                     )}
                     {next && next.path && (
                       <div>
-                        <h2 className="text-xs uppercase tracking-wide text-gray-200 dark:text-gray-300">
-                          Siguiente Articulo
+                        <h2 className="text-xs uppercase tracking-[0.16em] text-[#6d675d]">
+                          Siguiente
                         </h2>
-                        <div className="text-red-500 hover:text-red-600 dark:hover:text-red-400">
+                        <div className="mt-1 text-[#161513] underline underline-offset-4">
                           <Link href={`/${next.path}`}>{next.title}</Link>
                         </div>
                       </div>
@@ -159,7 +147,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               <div className="pt-4 xl:pt-8">
                 <Link
                   href={`/${basePath}`}
-                  className="text-red-500 hover:text-red-600 dark:hover:text-red-400"
+                  className="text-sm underline underline-offset-4"
                   aria-label="Back to the blog"
                 >
                   &larr; Volver al Blog

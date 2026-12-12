@@ -21,11 +21,6 @@ const socialmedia = [
     href: 'https://www.linkedin.com/in/jose-blanco-31b934373/',
     src: '/icons/linkedin.png',
   },
-  {
-    name: 'threads',
-    href: 'https://www.threads.com/@porxd3?hl=es',
-    src: '/icons/cv.png',
-  },
 ]
 
 const darkenColor = (hex: string, percent: number): string => {

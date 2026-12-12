@@ -50,14 +50,6 @@ export default function ToolLogos() {
       {logoGroups.map((group) => (
         <div key={group.id} id={group.id === 'ia' ? 'ia' : undefined} className="scroll-mt-24">
           <h3 className="text-xs uppercase tracking-[0.18em] text-[#6d675d]">{group.title}</h3>
-          {group.id === 'ia' && (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#4f4a43]">
-              Grok Bot, Grok Build en Cursor, ChatGPT, Gemini y Claude forman parte del día a día:
-              pasar de la idea al borrador, revisar código, contrastar enfoques y dejar listo lo que
-              se publica. La herramienta acelera. La oferta, el alcance y lo que sale a producción
-              los decido yo.
-            </p>
-          )}
           <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
             {group.tools.map((tool) => (
               <li

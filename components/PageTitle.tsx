@@ -6,7 +6,7 @@ interface Props {
 
 export default function PageTitle({ children }: Props) {
   return (
-    <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-100 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14">
+    <h1 className="max-w-full break-words font-serif text-4xl leading-tight tracking-tight text-[#161513] sm:text-5xl md:text-6xl">
       {children}
     </h1>
   )

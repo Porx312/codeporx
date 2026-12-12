@@ -5,10 +5,8 @@ import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SkillsSection } from './skills-section'
-import Contact from './Contact'
 import HeroSection from './hero-section'
 import { ProjectsSection } from './ProjectSection'
-import SectionName from './Section'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -46,11 +44,6 @@ export default function Portfolio() {
         </section>
         <section id="projects">
           <ProjectsSection />
-        </section>
-
-        <section id="contact">
-          <SectionName name={'Contact'} description={'contact with me'} />
-          <Contact />
         </section>
       </main>
 

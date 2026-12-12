@@ -187,10 +187,34 @@ input:-webkit-autofill:focus {
   background-size: var(--gap) var(--gap);
 }
 
-.dark .prose strong {
-  color: rgb(232, 232, 232) !important;
+.prose {
+  --tw-prose-body: #3d3933;
+  --tw-prose-headings: #161513;
+  --tw-prose-links: #161513;
+  --tw-prose-bold: #161513;
+  --tw-prose-quotes: #3d3933;
+  --tw-prose-quote-borders: #c9c1b2;
+  --tw-prose-bullets: #6d675d;
+  --tw-prose-counters: #6d675d;
 }
 
-.dark .prose blockquote {
-  color: rgb(255, 0, 0) !important;
+.prose pre {
+  background-color: #1c1917;
+  color: #e7e5e0;
+}
+
+.prose pre code {
+  color: inherit;
+  background: transparent;
+}
+
+.prose :not(pre) > code {
+  background: #e7e1d4;
+  padding: 0.15em 0.35em;
+  border-radius: 0.2em;
+  font-weight: 500;
+}
+
+.prose a {
+  text-underline-offset: 3px;
 }

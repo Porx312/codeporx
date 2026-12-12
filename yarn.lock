@@ -2427,15 +2427,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hookform/resolvers@npm:^3.10.0":
-  version: 3.10.0
-  resolution: "@hookform/resolvers@npm:3.10.0"
-  peerDependencies:
-    react-hook-form: ^7.0.0
-  checksum: e062f10bebff696a669fe37388f64f6b7c322eb524e99008c0e157e7adf68d2cee4d86fce1a7304a80d7f6fdd6d92facc37320a539cb195235a31a680415760c
-  languageName: node
-  linkType: hard
-
 "@humanfs/core@npm:^0.19.1":
   version: 0.19.1
   resolution: "@humanfs/core@npm:0.19.1"
@@ -10296,13 +10287,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:^6.9.16":
-  version: 6.10.1
-  resolution: "nodemailer@npm:6.10.1"
-  checksum: 39e9208e13c40b58c59242205bce855e74def25d953070ab6a5b1c23b0bf37df0725b3c6dea52d4220e2e60dd1fffcd486a697dece79afdf98842aae6395d393
-  languageName: node
-  linkType: hard
-
 "noms@npm:0.0.0":
   version: 0.0.0
   resolution: "noms@npm:0.0.0"
@@ -11318,15 +11302,6 @@ react-dom@rc:
   peerDependencies:
     react: ^18.3.1
   checksum: 298954ecd8f78288dcaece05e88b570014d8f6dce5db6f66e6ee91448debeb59dcd31561dddb354eee47e6c1bb234669459060deb238ed0213497146e555a0b9
-  languageName: node
-  linkType: hard
-
-"react-hook-form@npm:^7.54.2":
-  version: 7.60.0
-  resolution: "react-hook-form@npm:7.60.0"
-  peerDependencies:
-    react: ^16.8.0 || ^17 || ^18 || ^19
-  checksum: 8700c2932604fe2b3fbdd47a459bec58fb5a2003a336b418b98d8771d1a6ec472531c6758188e23329f86413f736cc5a1c1a84a59341f5b3b9dd4f9fd704fb18
   languageName: node
   linkType: hard
 
@@ -13084,7 +13059,6 @@ react@rc:
     "@eslint/eslintrc": ^3.2.0
     "@eslint/js": ^9.16.0
     "@headlessui/react": 2.2.0
-    "@hookform/resolvers": ^3.10.0
     "@next/bundle-analyzer": 15.1.4
     "@next/third-parties": ^15.1.5
     "@svgr/webpack": ^8.0.1
@@ -13117,7 +13091,6 @@ react@rc:
     next: 15.5.8
     next-contentlayer2: 0.5.3
     next-themes: ^0.3.0
-    nodemailer: ^6.9.16
     npm: ^11.0.0
     ogl: ^1.0.11
     pliny: 0.4.0
@@ -13126,7 +13099,6 @@ react@rc:
     prettier-plugin-tailwindcss: ^0.5.11
     react: rc
     react-dom: rc
-    react-hook-form: ^7.54.2
     react-icons: ^5.4.0
     reading-time: 1.5.0
     rehype-autolink-headings: ^7.1.0
@@ -13144,7 +13116,6 @@ react@rc:
     three: ^0.178.0
     typescript: ^5.1.3
     unist-util-visit: ^5.0.0
-    zod: ^3.24.1
   languageName: unknown
   linkType: soft
 
@@ -14147,7 +14118,7 @@ react@rc:
   languageName: node
   linkType: hard
 
-"zod@npm:^3.22.4, zod@npm:^3.24.1":
+"zod@npm:^3.22.4":
   version: 3.25.76
   resolution: "zod@npm:3.25.76"
   checksum: c9a403a62b329188a5f6bd24d5d935d2bba345f7ab8151d1baa1505b5da9f227fb139354b043711490c798e91f3df75991395e40142e6510a4b16409f302b849
