@@ -9,10 +9,11 @@ interface Project {
 const projectsData: Project[] = [
   {
     title: 'ProjectD',
-    description: `Una herramienta avanzada para pilotos y entusiastas de Assetto Corsa que buscan optimizar sus tiempos en pista. El sistema permite crear rutas personalizadas, analizar trayectorias en curvas y mejorar el rendimiento vuelta tras vuelta mediante datos precisos y visualizaciones interactivas.`,
-    imgSrc: '/static/images/projects/project-dream.png',
-    href: 'https://projectdream.vercel.app/',
-    category: 'SimRacing Tool',
+    description:
+      'Plataforma de sim racing en projectd.space. Incluye una biblioteca de circuitos de la comunidad, rankings, batallas, análisis de trazadas y un servidor con rotación de mapas.',
+    imgSrc: '/projectd1.png',
+    href: 'https://projectd.space',
+    category: 'Sim racing',
   },
 ]
 

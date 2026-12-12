@@ -1,19 +1,5 @@
-import StickyMenu from '@/components/new/MenuSticky'
-import Portfolio from '@/components/new/portfolio'
+import FreelanceHome from '@/components/freelance/FreelanceHome'
 
 export default function Home() {
-  return (
-    <>
-      <StickyMenu />
-      <Portfolio />
-      {/* 
-      <HomeMain />
-      <SkillsSlider />s
-      <ProjectCardBanner />
-      <StudyTimeline />
-      <Project />
-      <AboutMe />
-      <Contact /> */}
-    </>
-  )
+  return <FreelanceHome />
 }

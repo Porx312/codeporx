@@ -1,8 +1,20 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
 export async function POST(request: Request) {
   const body = await request.json()
+  const name = String(body.name ?? '')
+  const email = String(body.email ?? '')
+  const service = String(body.service ?? '')
+  const message = String(body.message ?? '')
 
   // Configurar el transporter de nodemailer
   const transporter = nodemailer.createTransport({
@@ -22,15 +34,17 @@ export async function POST(request: Request) {
       to: process.env.EMAIL_TO,
       subject: 'Nuevo mensaje de contacto',
       text: `
-        Nombre: ${body.name}
-        Email: ${body.email}
-        Mensaje: ${body.message}
+        Nombre: ${name}
+        Email: ${email}
+        Servicio: ${service}
+        Mensaje: ${message}
       `,
       html: `
         <h1>Nuevo mensaje de contacto</h1>
-        <p><strong>Nombre:</strong> ${body.name}</p>
-        <p><strong>Email:</strong> ${body.email}</p>
-        <p><strong>Mensaje:</strong> ${body.message}</p>
+        <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Servicio:</strong> ${escapeHtml(service)}</p>
+        <p><strong>Mensaje:</strong> ${escapeHtml(message)}</p>
       `,
     })
 

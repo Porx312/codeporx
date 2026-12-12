@@ -2,24 +2,27 @@ import Link from '@/components/Link'
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-start justify-start md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6">
-      <div className="space-x-2 pb-8 pt-6 md:space-y-5">
-        <h1 className="text-6xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 md:border-r-2 md:px-6 md:text-8xl md:leading-14">
-          404
-        </h1>
-      </div>
-      <div className="max-w-md">
-        <p className="mb-4 text-xl font-bold leading-normal md:text-2xl">
-          Sorry we couldn't find this page.
-        </p>
-        <p className="mb-8">But dont worry, you can find plenty of other things on our homepage.</p>
+    <main className="mx-auto flex min-h-[70vh] max-w-3xl flex-col justify-center px-5 py-24">
+      <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#6d675d]">404</p>
+      <h1 className="mt-4 font-serif text-5xl tracking-tight md:text-7xl">Esta página no está.</h1>
+      <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#4f4a43]">
+        El enlace no corresponde a ninguna sección. Puedes volver al inicio o escribirme desde el
+        formulario de contacto.
+      </p>
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <Link
           href="/"
-          className="focus:shadow-outline-blue inline rounded-lg border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium leading-5 text-white shadow transition-colors duration-150 hover:bg-blue-700 focus:outline-none dark:hover:bg-blue-500"
+          className="inline-flex items-center justify-center bg-[#161513] px-6 py-4 text-sm font-medium text-[#f3efe6]"
         >
-          Back to homepage
+          Volver al inicio
+        </Link>
+        <Link
+          href="/#contacto"
+          className="inline-flex items-center justify-center border border-[#161513] px-6 py-4 text-sm font-medium"
+        >
+          Contacto
         </Link>
       </div>
-    </div>
+    </main>
   )
 }
