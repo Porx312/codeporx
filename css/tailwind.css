@@ -52,7 +52,7 @@ input:-webkit-autofill:focus {
 }
 
 .content-header {
-  color: rgb(194, 193, 193);
+  color: #161513;
 }
 
 .content-header:hover .content-header-link,
@@ -188,6 +188,8 @@ input:-webkit-autofill:focus {
 }
 
 .prose {
+  min-width: 0;
+  max-width: 100%;
   --tw-prose-body: #3d3933;
   --tw-prose-headings: #161513;
   --tw-prose-links: #161513;
@@ -199,6 +201,8 @@ input:-webkit-autofill:focus {
 }
 
 .prose pre {
+  max-width: 100%;
+  overflow-x: auto;
   background-color: #1c1917;
   color: #e7e5e0;
 }
