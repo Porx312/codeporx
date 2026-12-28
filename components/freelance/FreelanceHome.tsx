@@ -439,7 +439,7 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                     <span className="h-2 w-2 rounded-full bg-white/25" />
                     <span className="mx-auto pr-6 text-[10px] text-white/60">projectd.space</span>
                   </div>
-                  <ProjectDVideo label={t('Project.D en pista y panel del piloto', 'Project.D gameplay and driver dashboard')} />
+                  <ProjectDVideo label={t('Project.D en acción', 'Project.D in action')} />
                 </div>
                 <div className="relative ml-auto mt-4 w-[66%] overflow-hidden rounded-[12px] border border-white/10 shadow-2xl">
                   <Image

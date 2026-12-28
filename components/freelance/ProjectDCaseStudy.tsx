@@ -313,7 +313,7 @@ export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {})
                   projectd.space
                 </span>
               </div>
-              <ProjectDVideo label={t('Project.D en pista y panel del piloto', 'Project.D gameplay and driver dashboard')} />
+              <ProjectDVideo label={t('Project.D en acción', 'Project.D in action')} />
             </div>
           </figure>
           <dl className="mt-5 grid grid-cols-3 divide-x divide-black/10 border-y border-black/10 py-5 sm:py-8">
