@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import ProjectDVideo from './ProjectDVideo'
 import Link from '@/components/Link'
 import SiteHeader from '@/components/freelance/SiteHeader'
 import { projectdUrl } from '@/data/freelance'
@@ -312,18 +313,7 @@ export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {})
                   projectd.space
                 </span>
               </div>
-              <Image
-                src="/projectd2.png"
-                alt={t(
-                  'Captura de la interfaz de circuitos de ProjectD',
-                  'Screenshot of the ProjectD track interface'
-                )}
-                width={1904}
-                height={922}
-                priority
-                sizes="100vw"
-                className="h-auto w-full"
-              />
+              <ProjectDVideo label={t('Project.D en pista y panel del piloto', 'Project.D gameplay and driver dashboard')} />
             </div>
           </figure>
           <dl className="mt-5 grid grid-cols-3 divide-x divide-black/10 border-y border-black/10 py-5 sm:py-8">

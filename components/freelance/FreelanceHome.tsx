@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import ProjectDVideo from './ProjectDVideo'
 import {
   ArrowDown,
   ArrowRight,
@@ -438,19 +439,9 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                     <span className="h-2 w-2 rounded-full bg-white/25" />
                     <span className="mx-auto pr-6 text-[10px] text-white/60">projectd.space</span>
                   </div>
-                  <Image
-                    src="/projectd2.png"
-                    alt={t(
-                      'ProjectD, captura de la interfaz de análisis y circuitos',
-                      'ProjectD circuit analysis interface'
-                    )}
-                    width={1904}
-                    height={922}
-                    sizes="(min-width: 1024px) 700px, 95vw"
-                    className="block h-auto w-full"
-                  />
+                  <ProjectDVideo label={t('Project.D en pista y panel del piloto', 'Project.D gameplay and driver dashboard')} />
                 </div>
-                <div className="relative ml-auto mt-[-5%] w-[66%] overflow-hidden rounded-[12px] border border-white/10 shadow-2xl">
+                <div className="relative ml-auto mt-4 w-[66%] overflow-hidden rounded-[12px] border border-white/10 shadow-2xl">
                   <Image
                     src="/projectd1.png"
                     alt={t(
