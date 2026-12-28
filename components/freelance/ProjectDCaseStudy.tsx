@@ -9,7 +9,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Box,
   Cloud,
   Code2,
   Database,
@@ -22,194 +21,303 @@ import {
   Server,
   Trophy,
   Users,
-  Wallet,
 } from 'lucide-react'
 
-const description =
-  'Cómo construí ProjectD: una plataforma competitiva para Assetto Corsa con telemetría en tiempo real, infraestructura distribuida y una comunidad de más de mil miembros en Discord.'
+type Lang = 'es' | 'en'
 
-export const metadata: Metadata = {
-  title: 'ProjectD — Caso de estudio',
-  description,
-  alternates: { canonical: '/proyectos/projectd' },
-  openGraph: {
-    title: 'ProjectD — Del simulador a una plataforma competitiva',
+function caseMetadata(lang: Lang): Metadata {
+  const en = lang === 'en'
+  const title = en ? 'ProjectD — Case study' : 'ProjectD — Caso de estudio'
+  const description = en
+    ? 'How I designed and built ProjectD, a competitive Assetto Corsa platform connecting game servers, real-time telemetry, rankings and a racing community.'
+    : 'Cómo diseñé y construí ProjectD, una plataforma competitiva de Assetto Corsa que conecta servidores de juego, telemetría en tiempo real, rankings y comunidad.'
+  const canonical = en ? '/en/projects/projectd' : '/proyectos/projectd'
+  return {
+    title,
     description,
-    url: '/proyectos/projectd',
-    images: [{ url: '/projectd2.png', alt: 'Interfaz de ProjectD' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ProjectD — Caso de estudio',
-    description,
-    images: ['/projectd2.png'],
-  },
+    alternates: {
+      canonical,
+      languages: {
+        es: '/proyectos/projectd',
+        en: '/en/projects/projectd',
+        'x-default': '/proyectos/projectd',
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      locale: en ? 'en_US' : 'es_ES',
+      alternateLocale: en ? 'es_ES' : 'en_US',
+      images: [{ url: '/projectd2.png', alt: en ? 'ProjectD interface' : 'Interfaz de ProjectD' }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: ['/projectd2.png'] },
+  }
 }
 
-const metrics = [
-  { value: '2.000', label: 'Usuarios registrados' },
-  { value: '70', label: 'Usuarios activos' },
-  { value: '1.600', label: 'Miembros en Discord' },
-]
-
-const capabilities = [
-  {
-    icon: Trophy,
-    title: 'Competición',
-    text: 'Clasificaciones de tiempos, batallas, drift, equipos y torneos. La actividad dentro del juego tiene continuidad en el perfil del piloto.',
-  },
-  {
-    icon: Gamepad2,
-    title: 'Experiencia in-game',
-    text: 'HUD en Lua con perfil y datos en tiempo real. También ejecuta la lógica de drift y batallas, o funciona como juez durante las carreras.',
-  },
-  {
-    icon: Server,
-    title: 'Hosting a demanda',
-    text: 'Los usuarios pueden levantar servidores desde la web, configurar sus sesiones y subir sus propios archivos o mods.',
-  },
-  {
-    icon: Users,
-    title: 'Identidad y comunidad',
-    text: 'Clerk gestiona el acceso web; SteamID permite asociar los tiempos del simulador al piloto. Convex conecta el producto con el bot de Discord.',
-  },
-]
-
-const telemetry = [
-  {
-    icon: Gamepad2,
-    title: 'Assetto Corsa',
-    detail: 'Servidor dedicado',
-    sub: 'Telemetría del simulador',
-  },
-  {
-    icon: Network,
-    title: 'Edge Node.js',
-    detail: 'Agente en cada VPS',
-    sub: 'Recibe telemetría vía UDP',
-  },
-  {
-    icon: Database,
-    title: 'Redis',
-    detail: 'Transporte de eventos',
-    sub: 'Telemetría hacia el backend',
-  },
-  {
-    icon: Server,
-    title: 'Backend central',
-    detail: 'Procesamiento y distribución',
-    sub: 'Consolida eventos de los agentes',
-  },
-  {
-    icon: Layers3,
-    title: 'Convex',
-    detail: 'Datos reactivos',
-    sub: 'Difunde cambios a la aplicación',
-  },
-  {
-    icon: Globe2,
-    title: 'Next.js',
-    detail: 'Web y rankings',
-    sub: 'Actualiza la experiencia del piloto',
-  },
-]
-
-const stack = [
-  { icon: Globe2, title: 'Frontend', items: ['Next.js', 'TypeScript', 'shadcn/ui'] },
-  { icon: Server, title: 'Backend distribuido', items: ['Node.js', 'Redis', 'Convex'] },
-  { icon: Code2, title: 'Integración con el juego', items: ['Lua', 'WebSocket', 'SteamID'] },
-  { icon: KeyRound, title: 'Producto y cuentas', items: ['Clerk', 'Stripe', 'Discord'] },
-  { icon: Cloud, title: 'Infraestructura', items: ['Dokploy', 'VPS', 'AssettoHosting', 'S3'] },
-]
+export const metadata = caseMetadata('es')
+export const englishMetadata = caseMetadata('en')
 
 const container = 'mx-auto max-w-[1376px] px-5 sm:px-8 lg:px-12'
-const heading = 'text-[clamp(2.35rem,5vw,4.7rem)] font-semibold leading-[0.98] tracking-[-0.065em]'
+const largeHeading = 'text-[clamp(2rem,4vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.06em]'
+const body = 'text-[16px] leading-[1.75] text-[#555] sm:text-[17px]'
+const sectionClass = 'scroll-mt-24 border-t border-black/10 py-12 md:py-16'
+const pill =
+  'inline-flex w-fit items-center justify-center gap-2 rounded-full bg-[#111110] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#383838]'
 
-function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <p
-      className={`flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${dark ? 'text-white/65' : 'text-[#666]'}`}
+      className={`flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${dark ? 'text-white/65' : 'text-[#777]'}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-[#e62f49]" aria-hidden="true" />
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e62f49]" aria-hidden="true" />
       {children}
     </p>
   )
 }
 
-export default function ProjectDCaseStudy() {
+export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {}) {
+  const t = (es: string, en: string) => (lang === 'en' ? en : es)
+  const home = lang === 'en' ? '/en' : '/'
+  const sections = [
+    { id: 'historia', number: '01', label: t('Historia y objetivo', 'Story and purpose') },
+    { id: 'construccion', number: '02', label: t('Cómo lo construí', 'How I built it') },
+    { id: 'arquitectura', number: '03', label: t('Arquitectura', 'Architecture') },
+    { id: 'producto', number: '04', label: t('Experiencia del piloto', 'Driver experience') },
+    { id: 'tecnologias', number: '05', label: t('Tecnologías', 'Tech stack') },
+    { id: 'impacto', number: '06', label: t('Resultado', 'Outcome') },
+  ]
+  const metrics = [
+    { value: t('2.000', '2,000'), label: t('Usuarios registrados', 'Registered users') },
+    { value: '70', label: t('Usuarios activos', 'Active users') },
+    { value: t('1.600', '1,600'), label: t('Miembros de Discord', 'Discord members') },
+  ]
+  const facts = [
+    [t('Mi rol', 'My role'), 'Full-stack developer'],
+    [t('Tipo', 'Type'), t('Producto propio', 'Independent product')],
+    [t('Desde', 'Since'), t('Septiembre de 2025', 'September 2025')],
+    [t('Alcance', 'Scope'), t('Web, sistemas e infraestructura', 'Web, systems & infrastructure')],
+  ]
+  const builds = [
+    {
+      title: t('La plataforma web', 'The web platform'),
+      tools: ['Next.js', 'TypeScript', 'shadcn/ui', 'Convex'],
+      text: t(
+        'Construí una interfaz donde los pilotos pueden consultar servidores, clasificaciones, perfiles, equipos y torneos. Next.js y shadcn/ui son la capa de producto; Convex mantiene los datos de la aplicación sincronizados de forma reactiva.',
+        'I built an interface where drivers can browse servers, leaderboards, profiles, teams and tournaments. Next.js and shadcn/ui form the product layer, while Convex keeps application data reactively synchronized.'
+      ),
+    },
+    {
+      title: t('La conexión con los servidores', 'Connecting the game servers'),
+      tools: ['Node.js', 'UDP', 'Redis'],
+      text: t(
+        'En cada VPS instalé un agente escrito en Node.js que recibe la telemetría de los servidores dedicados de Assetto Corsa mediante UDP. Los eventos viajan por Redis a un backend principal, que los procesa y comunica a Convex.',
+        'On each VPS I deployed a Node.js agent that receives UDP telemetry from the dedicated Assetto Corsa servers. Events travel through Redis to a central backend, which processes them and forwards data to Convex.'
+      ),
+    },
+    {
+      title: t('La integración dentro del juego', 'The in-game integration'),
+      tools: ['Lua', 'WebSocket', 'SteamID'],
+      text: t(
+        'Desarrollé un HUD en Lua conectado al agente del VPS por WebSocket. El piloto puede consultar su perfil y ver datos sin salir del simulador. El HUD ejecuta la lógica de drift y batallas, además de actuar como juez; los tiempos de vuelta llegan desde el propio servidor.',
+        'I developed a Lua HUD that connects to the VPS agent over WebSocket. Drivers can access their profiles and view data without leaving the simulator. The HUD runs drift and battle logic and acts as a race judge; lap times come from the game server itself.'
+      ),
+    },
+    {
+      title: t('La infraestructura y el hosting', 'Infrastructure and hosting'),
+      tools: ['AssettoHosting', 'S3', 'Dokploy'],
+      text: t(
+        'La web también se comunica directamente con el backend para levantar servidores y configurar sesiones. Los mods y archivos que suben los usuarios se guardan en almacenamiento compatible con S3 para su distribución a los VPS. Opero los servicios principales de la plataforma en mi propia infraestructura con Dokploy.',
+        'The website also talks directly to the backend to provision servers and configure sessions. User-uploaded mods and files are stored in S3-compatible object storage for distribution to the VPS fleet. I operate the platform’s core services on my own infrastructure with Dokploy.'
+      ),
+    },
+  ]
+  const telemetry = [
+    {
+      icon: Gamepad2,
+      title: 'Assetto Corsa',
+      detail: t('Servidor de juego dedicado', 'Dedicated game server'),
+      transport: 'UDP',
+    },
+    {
+      icon: Network,
+      title: 'Node.js edge',
+      detail: t('Agente en cada VPS', 'Agent on each VPS'),
+      transport: 'Redis',
+    },
+    {
+      icon: Database,
+      title: 'Redis',
+      detail: t('Transporte de eventos', 'Event transport'),
+      transport: t('Eventos', 'Events'),
+    },
+    {
+      icon: Server,
+      title: t('Backend central', 'Central backend'),
+      detail: t('Procesa y distribuye datos', 'Processes and distributes data'),
+      transport: 'Convex',
+    },
+    {
+      icon: Layers3,
+      title: 'Convex',
+      detail: t('Datos reactivos', 'Reactive application data'),
+      transport: t('Datos en vivo', 'Live data'),
+    },
+    {
+      icon: Globe2,
+      title: 'Next.js',
+      detail: t('Rankings, perfiles y web', 'Leaderboards, profiles & web'),
+      transport: null,
+    },
+  ]
+  const features = [
+    {
+      icon: Trophy,
+      title: t('Competición y progreso', 'Competition and progression'),
+      text: t(
+        'Time attack, batallas, drift, equipos y torneos forman parte de una misma experiencia. Los tiempos se asocian al usuario mediante SteamID, de modo que la actividad del juego se refleja en su perfil.',
+        'Time attack, battles, drift, teams and tournaments are part of one experience. Lap times are linked to each user through SteamID, so in-game activity is reflected in their profile.'
+      ),
+    },
+    {
+      icon: KeyRound,
+      title: t('Identidad y suscripciones', 'Identity and subscriptions'),
+      text: t(
+        'Clerk gestiona el acceso web y Stripe las suscripciones. Un jugador puede usar su cuenta para acceder a las funciones de la plataforma.',
+        'Clerk handles web sign-in and Stripe handles subscriptions. A player can use their account to access the platform’s features.'
+      ),
+    },
+    {
+      icon: Users,
+      title: t('Comunidad conectada', 'A connected community'),
+      text: t(
+        'Convex también comunica datos al bot de Discord, que permite gestionar roles y compartir información del piloto con la comunidad.',
+        'Convex also sends data to the Discord bot, which handles roles and shares player information with the community.'
+      ),
+    },
+    {
+      icon: Cloud,
+      title: t('Servidores bajo demanda', 'On-demand servers'),
+      text: t(
+        'Desde la plataforma se pueden configurar servidores, levantar sesiones y gestionar los archivos y mods destinados al juego.',
+        'Players can configure servers, provision sessions and manage their in-game files and mods directly from the platform.'
+      ),
+    },
+  ]
+  const stack = [
+    {
+      icon: Globe2,
+      title: t('Web y UI', 'Web & UI'),
+      items: ['Next.js', 'TypeScript', 'shadcn/ui'],
+    },
+    { icon: Server, title: 'Backend', items: ['Node.js', 'Redis', 'Convex'] },
+    {
+      icon: Code2,
+      title: t('Integración de juego', 'Game integration'),
+      items: ['Lua', 'WebSocket', 'UDP', 'SteamID'],
+    },
+    {
+      icon: KeyRound,
+      title: t('Cuentas y comunidad', 'Accounts & community'),
+      items: ['Clerk', 'Stripe', 'Discord bot'],
+    },
+    {
+      icon: HardDrive,
+      title: t('Infraestructura', 'Infrastructure'),
+      items: ['VPS', 'Dokploy', 'AssettoHosting', 'S3'],
+    },
+  ]
+
   return (
-    <div className="min-h-screen bg-white font-sans text-[#111110] selection:bg-black selection:text-white">
+    <div
+      lang={lang}
+      className="min-h-screen bg-white font-sans text-[#111110] selection:bg-black selection:text-white"
+    >
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-black focus:px-4 focus:py-2 focus:text-white"
       >
-        Saltar al contenido
+        {t('Saltar al contenido', 'Skip to content')}
       </a>
-      <SiteHeader />
+      <SiteHeader lang={lang} />
       <main id="contenido">
-        <section className={`${container} pb-14 pt-10 md:pb-20 md:pt-14`}>
+        <section className={`${container} pb-10 pt-8 md:pb-16 md:pt-12`}>
           <Link
-            href="/#trabajo"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#555] hover:text-black"
+            href={`${home}#trabajo`}
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#555] transition-colors hover:text-black"
           >
-            <ArrowLeft size={16} aria-hidden="true" /> Volver a proyectos
+            <ArrowLeft size={16} aria-hidden="true" /> {t('Todos los proyectos', 'All work')}
           </Link>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <Label>01 / Caso de estudio · Producto propio</Label>
-            <span className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium text-[#555]">
-              En desarrollo desde sept. 2025
-            </span>
-          </div>
-          <div className="mt-5 grid items-end gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+          <div className="mt-9 grid items-end gap-7 md:mt-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             <div>
-              <h1 className="text-[clamp(3.8rem,10vw,9rem)] font-semibold leading-[0.87] tracking-[-0.09em]">
+              <Eyebrow>
+                {t('Caso de estudio / Producto propio', 'Case study / Independent product')}
+              </Eyebrow>
+              <h1 className="mt-4 text-[clamp(4rem,10vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.085em]">
                 ProjectD<span className="text-[#e62f49]">.</span>
               </h1>
-              <p className="mt-4 max-w-3xl text-[clamp(1.7rem,3.8vw,3rem)] font-semibold leading-tight tracking-[-0.055em]">
-                Del simulador a una plataforma competitiva.
-              </p>
+              <h2 className="mt-5 max-w-3xl text-[clamp(1.7rem,3.6vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.045em]">
+                {t(
+                  'Una plataforma competitiva para sim racing.',
+                  'A competitive platform for sim racing.'
+                )}
+              </h2>
             </div>
             <div>
-              <p className="max-w-md leading-relaxed text-[#555] md:text-lg">
-                Diseñé y construí un ecosistema de sim racing que conecta servidores de Assetto
-                Corsa, pilotos y comunidad en una sola experiencia.
+              <p className={body}>
+                {t(
+                  'Diseñé, construí y desplegué ProjectD para conectar el juego de Assetto Corsa con una experiencia online de competición, progreso y comunidad. Es un producto en funcionamiento que integra desarrollo full-stack, sistemas distribuidos e infraestructura.',
+                  'I designed, built and deployed ProjectD to connect the Assetto Corsa simulator with an online experience for competition, progression and community. It is a live product combining full-stack development, distributed systems and infrastructure.'
+                )}
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  href={projectdUrl}
-                  className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-[#333]"
-                >
-                  Visitar plataforma <ArrowUpRight size={16} />
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link href={projectdUrl} className={pill}>
+                  {t('Visitar ProjectD', 'Visit ProjectD')}{' '}
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>
                 <a
-                  href="#arquitectura"
-                  className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-3 text-sm font-semibold hover:bg-[#f4f4f4]"
+                  href="#historia"
+                  className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold hover:text-[#777]"
                 >
-                  Ver arquitectura <ArrowDown size={16} />
+                  {t('Leer caso de estudio', 'Read the case study')}{' '}
+                  <ArrowDown size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
-          <div className="relative mt-9 overflow-hidden rounded-[26px] bg-[#161719] p-4 sm:p-8 lg:p-12">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#3e4148] via-[#222326] to-[#0e0e10]" />
-            <div className="relative flex items-center justify-between gap-3 pb-5 text-xs text-white/70">
-              <span className="font-semibold uppercase tracking-wider">
-                ProjectD / Plataforma web
-              </span>
+          <dl className="mt-9 grid grid-cols-2 gap-5 border-y border-black/10 py-5 sm:grid-cols-4 md:mt-12 md:py-7">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs font-medium text-[#777]">{label}</dt>
+                <dd className="mt-2 text-sm font-semibold leading-tight md:text-base">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <figure className="relative mt-6 overflow-hidden rounded-[24px] bg-[#171719] p-3 sm:p-6 md:p-10">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#414349] via-[#242529] to-[#101012]" />
+            <figcaption className="relative flex items-center justify-between gap-3 pb-3 text-[10px] font-medium uppercase tracking-wide text-white/70 sm:pb-6 sm:text-xs">
+              <span>ProjectD / {t('Plataforma web', 'Web platform')}</span>
               <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#42d77d]" /> En producción
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#50cd7b]" />
+                {t('En producción', 'Live product')}
               </span>
-            </div>
-            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#111114] shadow-2xl md:rounded-2xl">
-              <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#25262a] px-4 py-3">
-                <span className="h-2 w-2 rounded-full bg-white/30" />
-                <span className="h-2 w-2 rounded-full bg-white/30" />
-                <span className="h-2 w-2 rounded-full bg-white/30" />
-                <span className="mx-auto pr-6 text-[11px] text-white/65">projectd.space</span>
+            </figcaption>
+            <div className="relative overflow-hidden rounded-[12px] border border-white/15 bg-[#111114] shadow-2xl md:rounded-2xl">
+              <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#25262a] px-3 py-2.5 sm:px-4 sm:py-3">
+                <span className="h-2 w-2 rounded-full bg-white/25" />
+                <span className="h-2 w-2 rounded-full bg-white/25" />
+                <span className="h-2 w-2 rounded-full bg-white/25" />
+                <span className="mx-auto pr-6 text-[10px] text-white/65 sm:text-[11px]">
+                  projectd.space
+                </span>
               </div>
               <Image
                 src="/projectd2.png"
-                alt="Captura real de la plataforma ProjectD con su interfaz de circuitos"
+                alt={t(
+                  'Captura de la interfaz de circuitos de ProjectD',
+                  'Screenshot of the ProjectD track interface'
+                )}
                 width={1904}
                 height={922}
                 priority
@@ -217,282 +325,461 @@ export default function ProjectDCaseStudy() {
                 className="h-auto w-full"
               />
             </div>
-          </div>
-          <div className="mt-5 grid grid-cols-3 divide-x divide-black/10 border-y border-black/10 py-6 md:py-9">
+          </figure>
+          <dl className="mt-5 grid grid-cols-3 divide-x divide-black/10 border-y border-black/10 py-5 sm:py-8">
             {metrics.map((metric, i) => (
               <div
                 key={metric.label}
-                className={i === 0 ? 'pr-2 sm:pr-5' : 'px-2.5 sm:px-6 lg:px-10'}
+                className={`flex flex-col ${i === 0 ? 'pr-2 md:pr-5' : 'px-2.5 sm:px-6 lg:px-10'}`}
               >
-                <p className="text-[clamp(1.7rem,6vw,5rem)] font-semibold leading-none tracking-[-0.07em]">
-                  {metric.value}
-                </p>
-                <p className="mt-2 text-[11px] font-medium leading-tight text-[#666] sm:text-sm">
+                <dt className="order-2 mt-2 text-[11px] font-medium leading-tight text-[#666] sm:text-sm">
                   {metric.label}
-                </p>
+                </dt>
+                <dd className="order-1 text-[clamp(1.7rem,5.5vw,4.7rem)] font-semibold leading-none tracking-[-0.07em]">
+                  {metric.value}
+                </dd>
               </div>
             ))}
-          </div>
-          <p className="mt-3 text-xs text-[#666]">Cifras del proyecto · Diciembre de 2026</p>
+          </dl>
+          <p className="mt-3 text-xs text-[#777]">
+            {t('Cifras del proyecto · Diciembre de 2026', 'Project figures · December 2026')}
+          </p>
         </section>
 
-        <section className={`${container} pb-16 lg:pb-24`}>
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-            <div>
-              <Label>02 / El reto</Label>
-              <h2 className={`mt-4 ${heading}`}>Una carrera no termina al cruzar la meta.</h2>
-            </div>
-            <div className="space-y-4 text-base leading-relaxed text-[#555] md:text-lg">
-              <p>
-                Un servidor de juego permite competir, pero por sí solo no ofrece una experiencia
-                persistente: los pilotos necesitan ver su progreso, comparar tiempos, formar equipos
-                y volver a competir.
+        <div
+          className={`${container} grid items-start gap-8 pb-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:pb-20`}
+        >
+          <aside className="lg:sticky lg:top-24">
+            <nav
+              aria-label={t('Contenido del caso de estudio', 'Case study contents')}
+              className="rounded-2xl border border-black/10 bg-[#f7f7f6] p-4 sm:p-5 lg:border-0 lg:bg-white lg:p-0 lg:pr-5"
+            >
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777] lg:mb-5">
+                {t('En esta página', 'On this page')}
               </p>
-              <p>
-                Desde septiembre de 2025 he trabajado en una plataforma propia que vincula la sesión
-                dentro de Assetto Corsa con la web, automatiza la recepción de datos y permite
-                operar servidores distribuidos desde un mismo producto.
-              </p>
-              <p className="font-semibold text-[#111110]">
-                Mi trabajo abarca diseño de producto, frontend, backend, integración con el
-                simulador e infraestructura.
-              </p>
-            </div>
-          </div>
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {capabilities.map(({ icon: Icon, title, text }) => (
-              <article
-                key={title}
-                className="rounded-[22px] border border-black/10 bg-[#f7f7f7] p-6"
-              >
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-black text-white">
-                  <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <h3 className="mt-8 text-xl font-semibold tracking-tight">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#555]">{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="arquitectura" className="scroll-mt-24 bg-[#111110] py-16 text-white lg:py-24">
-          <div className={container}>
-            <div className="grid items-end gap-6 lg:grid-cols-[1.25fr_1fr]">
-              <div>
-                <Label dark>03 / Ingeniería de sistemas</Label>
-                <h2 className={`mt-4 ${heading}`}>De cada servidor a una sola experiencia.</h2>
-              </div>
-              <p className="max-w-md leading-relaxed text-white/65">
-                Separé la captura de datos, el procesamiento central y la capa de producto. Cada VPS
-                cuenta con su propio agente para conectar los servidores con el resto del sistema.
-              </p>
-            </div>
-            <figure className="mt-9 rounded-[24px] border border-white/15 bg-[#1a1a1b] p-4 sm:p-7 lg:p-9">
-              <figcaption className="mb-6 flex flex-wrap items-center justify-between gap-3">
-                <span className="flex items-center gap-2 text-sm font-semibold">
-                  <Activity size={17} className="text-[#ef6378]" aria-hidden="true" /> Flujo de
-                  telemetría
-                </span>
-                <span className="text-xs text-white/55">Del juego a la web</span>
-              </figcaption>
-              <ol className="grid gap-2 md:grid-cols-3 lg:grid-cols-6">
-                {telemetry.map(({ icon: Icon, title, detail, sub }, i) => (
-                  <li key={title} className="relative flex flex-col gap-2">
-                    <div className="flex h-full flex-col rounded-[16px] border border-white/15 bg-[#242425] p-4">
-                      <div className="flex items-center justify-between gap-1 text-white/60">
-                        <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
-                        <span className="font-mono text-[10px]">0{i + 1}</span>
-                      </div>
-                      <h3 className="mt-5 text-sm font-semibold">{title}</h3>
-                      <p className="mt-2 text-[11px] font-medium text-white/80">{detail}</p>
-                      <p className="mt-2 text-xs leading-relaxed text-white/60">{sub}</p>
-                    </div>
-                    {i < telemetry.length - 1 && (
-                      <ArrowDown
-                        size={16}
-                        className="mx-auto text-[#ef6378] md:hidden"
-                        aria-hidden="true"
-                      />
-                    )}
-                    {i < telemetry.length - 1 && (
-                      <ArrowRight
-                        size={13}
-                        className="absolute -right-[11px] top-12 z-10 hidden text-[#ef6378] lg:block"
-                        aria-hidden="true"
-                      />
-                    )}
+              <ol className="grid gap-x-2 gap-y-1 sm:grid-cols-2 lg:block lg:space-y-1">
+                {sections.map((section) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm font-medium text-[#555] transition-colors hover:bg-[#ededeb] hover:text-black"
+                    >
+                      <span className="font-mono text-[10px] text-[#b33448]">{section.number}</span>
+                      {section.label}
+                    </a>
                   </li>
                 ))}
               </ol>
-              <div className="mt-6 grid gap-3 lg:grid-cols-2">
-                <div className="rounded-[16px] border border-white/15 p-5">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ef8796]">
-                    <Gamepad2 size={16} /> Canal in-game
-                  </p>
-                  <p className="mt-3 font-semibold">HUD Lua ↔ Edge ↔ Backend</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">
-                    El HUD se comunica con el agente Node.js del VPS usando WebSocket. Muestra datos
-                    al piloto y ejecuta la lógica de drift, batallas y juez; no sustituye la
-                    telemetría del servidor.
-                  </p>
-                </div>
-                <div className="rounded-[16px] border border-white/15 p-5">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ef8796]">
-                    <Users size={16} /> Datos y comunidad
-                  </p>
-                  <p className="mt-3 font-semibold">Convex → Web + Bot Discord</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">
-                    Los datos se reflejan en la web y el bot recibe información para gestionar roles
-                    y mostrar datos del usuario. SteamID permite vincular la actividad del juego al
-                    perfil.
-                  </p>
-                </div>
-              </div>
-            </figure>
-          </div>
-        </section>
-
-        <section className={`${container} py-16 lg:py-24`}>
-          <div className="grid gap-7 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
-            <div>
-              <Label>04 / Infraestructura y operaciones</Label>
-              <h2 className={`mt-4 ${heading}`}>Hosting bajo demanda.</h2>
-            </div>
-            <p className="max-w-md leading-relaxed text-[#555]">
-              La web no es solo una interfaz de resultados. Está conectada directamente al backend
-              para que los usuarios puedan controlar servidores y gestionar sus propios mods.
-            </p>
-          </div>
-          <div className="mt-8 rounded-[26px] border border-black/10 bg-[#f5f5f4] p-5 sm:p-8 lg:p-10">
-            <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
-              {[
-                { icon: Globe2, title: 'Web', text: 'Crear servidores y configurar sesiones.' },
-                {
-                  icon: Server,
-                  title: 'Backend central',
-                  text: 'Coordina las solicitudes y los agentes.',
-                },
-                {
-                  icon: Box,
-                  title: 'VPS / Edge',
-                  text: 'Gestiona la operación de los servidores de AssettoHosting.',
-                },
-              ].map(({ icon: Icon, title, text }, i) => (
-                <div key={title} className="contents">
-                  {i > 0 && (
-                    <span className="grid place-items-center text-[#777]">
-                      <ArrowRight size={22} className="hidden lg:block" />
-                      <ArrowDown size={22} className="lg:hidden" />
-                    </span>
+              <div className="mt-5 hidden border-t border-black/10 pt-5 lg:block">
+                <p className="text-xs leading-relaxed text-[#777]">
+                  {t(
+                    'Un proyecto construido desde el código hasta el servidor.',
+                    'A project built from code to server.'
                   )}
-                  <article className="rounded-2xl border border-black/10 bg-white p-5">
-                    <Icon size={24} strokeWidth={1.6} />
-                    <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#555]">{text}</p>
-                  </article>
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl bg-[#111110] p-5 text-white">
-                <HardDrive size={24} strokeWidth={1.6} />
-                <h3 className="mt-4 font-semibold">Object storage / S3</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">
-                  Los archivos y mods que suben los usuarios se almacenan en S3 para distribuirlos
-                  entre los distintos VPS.
                 </p>
+                <Link
+                  href={`${home}#contacto`}
+                  className="mt-3 inline-flex items-center gap-2 text-xs font-semibold hover:text-[#e62f49]"
+                >
+                  {t('Hablemos', 'Let’s talk')} <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
               </div>
-              <div className="rounded-2xl bg-white p-5">
-                <Cloud size={24} strokeWidth={1.6} />
-                <h3 className="mt-4 font-semibold">Dokploy · VPS propio</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#555]">
-                  Despliego y opero los servicios principales de la plataforma en mi propia
-                  infraestructura, mediante Dokploy.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+            </nav>
+          </aside>
 
-        <section className="border-y border-black/10 bg-[#f5f5f4] py-16 lg:py-24">
-          <div className={container}>
-            <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-              <div>
-                <Label>05 / Producto en funcionamiento</Label>
-                <h2 className={`mt-4 ${heading}`}>Un ecosistema, no solo una web.</h2>
-                <p className="mt-5 max-w-md leading-relaxed text-[#555]">
-                  La experiencia incluye cuentas con Clerk, pagos con Stripe, perfiles, rankings,
-                  equipos, torneos y una comunidad conectada al juego a través de Discord.
+          <article className="min-w-0">
+            <section id="historia" className="scroll-mt-24 pb-12 md:pb-16">
+              <Eyebrow>01 / {sections[0].label}</Eyebrow>
+              <h2 className={`mt-4 ${largeHeading}`}>
+                {t('¿Qué pasa después de cruzar la meta?', 'What happens after the finish line?')}
+              </h2>
+              <div className={`mt-5 max-w-[760px] space-y-4 ${body}`}>
+                <p>
+                  {t(
+                    'Empecé ProjectD en septiembre de 2025 con una pregunta: ¿cómo convertir una sesión de Assetto Corsa en una experiencia competitiva que continúe fuera del juego? Un servidor permite correr, pero el piloto también necesita comparar tiempos, ver su evolución y encontrar rivales con los que competir.',
+                    'I started ProjectD in September 2025 with a question: how could an Assetto Corsa session become a competitive experience that continues outside the game? A server lets people race, but a driver also needs to compare times, follow their progress and find rivals to compete against.'
+                  )}
                 </p>
-                <p className="mt-4 max-w-md leading-relaxed text-[#555]">
-                  El resultado es un producto activo con usuarios reales, construido y mantenido
-                  desde el código hasta el servidor.
+                <p>
+                  {t(
+                    'Mi objetivo fue conectar el simulador, una plataforma web y Discord con la actividad real del piloto. Para conseguirlo tuve que construir tanto la experiencia visible como los sistemas que reciben datos de los servidores y los convierten en información útil.',
+                    'My goal was to connect the simulator, a web platform and Discord with each driver’s actual activity. That meant building both the visible experience and the systems that receive server data and turn it into useful information.'
+                  )}
                 </p>
-                <div className="mt-6 flex items-start gap-3">
-                  <Wallet size={21} className="shrink-0" />
-                  <span className="text-sm font-medium">
-                    Suscripciones y funcionalidades de pago integradas con Stripe.
-                  </span>
-                </div>
+                <p className="font-semibold text-[#111110]">
+                  {t(
+                    'ProjectD es mi proyecto de producto e ingeniería de extremo a extremo: desde la interfaz hasta cómo se despliega y opera.',
+                    'ProjectD is my end-to-end product and engineering project, from the interface to how it is deployed and operated.'
+                  )}
+                </p>
               </div>
-              <Image
-                src="/projectd1.png"
-                alt="Captura real de la biblioteca de circuitos de ProjectD"
-                width={1904}
-                height={922}
-                sizes="(min-width:1024px) 55vw, 100vw"
-                className="w-full rounded-[19px] border border-black/10 shadow-xl"
-              />
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section className={`${container} py-16 lg:py-24`}>
-          <Label>06 / Stack tecnológico</Label>
-          <h2 className={`mt-4 ${heading}`}>Tecnologías al servicio del producto.</h2>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {stack.map(({ icon: Icon, title, items }) => (
-              <article key={title} className="rounded-[20px] border border-black/10 p-5">
-                <Icon size={22} strokeWidth={1.6} />
-                <h3 className="mt-5 text-sm font-semibold">{title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full bg-[#f2f2f2] px-2.5 py-1.5 text-xs font-medium"
-                    >
-                      {item}
+            <section id="construccion" className={sectionClass}>
+              <Eyebrow>02 / {sections[1].label}</Eyebrow>
+              <h2 className={`mt-4 ${largeHeading}`}>
+                {t('De la idea al sistema.', 'From idea to system.')}
+              </h2>
+              <p className={`mt-5 max-w-[760px] ${body}`}>
+                {t(
+                  'Estas son las cuatro partes que construí para que el producto funcione como un conjunto, no como herramientas aisladas.',
+                  'These are the four parts I built to make the product work as a whole, rather than as disconnected tools.'
+                )}
+              </p>
+              <ol className="mt-8 divide-y divide-black/10 border-t border-black/10">
+                {builds.map((build, i) => (
+                  <li
+                    key={build.title}
+                    className="grid gap-3 py-6 sm:grid-cols-[48px_minmax(0,1fr)] sm:gap-5"
+                  >
+                    <span className="font-mono text-sm font-semibold text-[#b33448]">
+                      0{i + 1}.
                     </span>
-                  ))}
+                    <div>
+                      <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                        {build.title}
+                      </h3>
+                      <p className={`mt-3 ${body}`}>{build.text}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {build.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="rounded-full bg-[#f3f3f1] px-3 py-1 text-[11px] font-medium text-[#555]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section id="arquitectura" className={sectionClass}>
+              <Eyebrow>03 / {sections[2].label}</Eyebrow>
+              <h2 className={`mt-4 ${largeHeading}`}>
+                {t('Cómo viajan los datos.', 'How data moves.')}
+              </h2>
+              <p className={`mt-5 max-w-[760px] ${body}`}>
+                {t(
+                  'Separé la captura de telemetría del procesamiento central y de su presentación. Los servidores distribuidos tienen su propio agente, mientras que el backend y Convex mantienen un punto común para los datos de la plataforma.',
+                  'I separated telemetry capture from central processing and presentation. Distributed servers have their own agent, while the backend and Convex provide a common point for platform data.'
+                )}
+              </p>
+
+              <figure className="mt-7 rounded-[22px] bg-[#111110] p-4 text-white sm:p-7">
+                <figcaption className="mb-6 flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-sm font-semibold">
+                    <Activity size={18} className="text-[#ef6378]" aria-hidden="true" />
+                    {t('01 / Telemetría', '01 / Telemetry')}
+                  </span>
+                  <span className="text-xs text-white/50">
+                    {t('Del simulador a la web', 'From simulator to web')}
+                  </span>
+                </figcaption>
+                <ol className="grid gap-2 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-9">
+                  {telemetry.map(({ icon: Icon, title, detail, transport }, i) => {
+                    // Route the second row right-to-left to keep the six-node flow connected.
+                    const position = [
+                      '',
+                      '',
+                      '',
+                      'sm:col-start-3 sm:row-start-2',
+                      'sm:col-start-2 sm:row-start-2',
+                      'sm:col-start-1 sm:row-start-2',
+                    ][i]
+                    return (
+                      <li key={title} className={`relative flex flex-col gap-2 ${position}`}>
+                        <div className="flex flex-1 items-start gap-3 rounded-xl border border-white/15 bg-[#242425] p-4 sm:flex-col sm:gap-3">
+                          <span className="flex items-center justify-between gap-3 text-white/70 sm:w-full">
+                            <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
+                            <span className="font-mono text-xs text-[#ef8796]">0{i + 1}</span>
+                          </span>
+                          <div>
+                            <h3 className="text-sm font-semibold text-white">{title}</h3>
+                            <p className="mt-1 text-xs leading-relaxed text-white/65">{detail}</p>
+                            {transport && (
+                              <p className="mt-3 hidden text-[10px] font-medium text-[#ef8796] sm:block">
+                                {t('Envía:', 'Via:')} {transport}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        {transport && (
+                          <>
+                            <span className="flex items-center gap-1 self-center py-0.5 text-[10px] font-medium text-[#ef8796] sm:hidden">
+                              <ArrowDown size={13} aria-hidden="true" />
+                              {transport}
+                            </span>
+                            {i < 2 && (
+                              <ArrowRight
+                                size={19}
+                                className="absolute -right-[26px] top-1/2 hidden -translate-y-1/2 text-[#ef8796] sm:block"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {i === 2 && (
+                              <ArrowDown
+                                size={19}
+                                className="absolute -bottom-[28px] left-1/2 hidden -translate-x-1/2 text-[#ef8796] sm:block"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {i > 2 && (
+                              <ArrowLeft
+                                size={19}
+                                className="absolute -left-[26px] top-1/2 hidden -translate-y-1/2 text-[#ef8796] sm:block"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+                <p className="mt-5 text-xs leading-relaxed text-white/55">
+                  {t(
+                    'Flujo: Assetto Corsa → agente edge → Redis → backend central → Convex → aplicación web.',
+                    'Flow: Assetto Corsa → edge agent → Redis → central backend → Convex → web application.'
+                  )}
+                </p>
+                <div className="mt-6 border-t border-white/15 pt-5">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ef8796]">
+                    <Gamepad2 size={16} aria-hidden="true" />
+                    {t('Canal dentro del juego', 'In-game channel')}
+                  </p>
+                  <p className="mt-3 text-base font-semibold">
+                    HUD Lua ↔ WebSocket ↔ Node.js edge ↔ {t('Backend', 'Backend')}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">
+                    {t(
+                      'El HUD muestra los datos disponibles y ejecuta la lógica de competición. No sustituye a la telemetría que envía el servidor dedicado.',
+                      'The HUD displays available data and runs competition logic. It does not replace telemetry from the dedicated game server.'
+                    )}
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
+              </figure>
+
+              <figure className="mt-4 rounded-[22px] border border-black/10 bg-[#f6f6f5] p-4 sm:p-7">
+                <figcaption className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-sm font-semibold">
+                    <Server size={18} className="text-[#b33448]" aria-hidden="true" />
+                    {t('02 / Hosting', '02 / Hosting')}
+                  </span>
+                  <span className="text-xs text-[#777]">
+                    {t('De la web al servidor', 'From web to server')}
+                  </span>
+                </figcaption>
+                <div className="mt-5 grid items-center gap-2 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
+                  <div className="rounded-xl border border-black/10 bg-white p-3 text-sm font-semibold">
+                    {t('Web', 'Web')}
+                  </div>
+                  <ArrowRight
+                    size={18}
+                    className="hidden text-[#b33448] sm:block"
+                    aria-hidden="true"
+                  />
+                  <ArrowDown
+                    size={18}
+                    className="mx-auto text-[#b33448] sm:hidden"
+                    aria-hidden="true"
+                  />
+                  <div className="rounded-xl border border-black/10 bg-white p-3 text-sm font-semibold">
+                    {t('Backend central', 'Central backend')}
+                  </div>
+                  <ArrowRight
+                    size={18}
+                    className="hidden text-[#b33448] sm:block"
+                    aria-hidden="true"
+                  />
+                  <ArrowDown
+                    size={18}
+                    className="mx-auto text-[#b33448] sm:hidden"
+                    aria-hidden="true"
+                  />
+                  <div className="rounded-xl bg-[#111110] p-3 text-sm font-semibold text-white">
+                    Edge / VPS
+                  </div>
+                </div>
+                <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  <div className="rounded-xl bg-white p-4">
+                    <p className="flex items-center gap-2 text-sm font-semibold">
+                      <HardDrive size={17} aria-hidden="true" />
+                      S3 / Object storage
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#555]">
+                      {t(
+                        'Almacena los mods que suben los usuarios y permite distribuirlos a los distintos VPS.',
+                        'Stores user-uploaded mods and allows distribution across the VPS fleet.'
+                      )}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white p-4">
+                    <p className="flex items-center gap-2 text-sm font-semibold">
+                      <Cloud size={17} aria-hidden="true" />
+                      Dokploy / VPS
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#555]">
+                      {t(
+                        'Despliegue de servicios principales en mi propia infraestructura; servidores de juego con AssettoHosting.',
+                        'Deployment of core services on my own infrastructure; game servers use AssettoHosting.'
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </figure>
+              <div className="mt-7">
+                <h3 className="text-xl font-semibold tracking-tight">
+                  {t('Identidad y comunidad', 'Identity and community')}
+                </h3>
+                <p className={`mt-3 ${body}`}>
+                  {t(
+                    'Clerk permite identificar al usuario en la web. SteamID vincula sus tiempos de Assetto Corsa con el perfil de ProjectD. Convex distribuye datos a la web y al bot de Discord para gestionar roles e información del jugador.',
+                    'Clerk identifies the user on the website. SteamID connects their Assetto Corsa times to their ProjectD profile. Convex distributes data to the website and the Discord bot for roles and player information.'
+                  )}
+                </p>
+              </div>
+            </section>
+
+            <section id="producto" className={sectionClass}>
+              <Eyebrow>04 / {sections[3].label}</Eyebrow>
+              <h2 className={`mt-4 ${largeHeading}`}>
+                {t('Lo que puede hacer un piloto.', 'What a driver can do.')}
+              </h2>
+              <p className={`mt-5 max-w-[760px] ${body}`}>
+                {t(
+                  'La arquitectura tiene un propósito práctico: que competir, seguir el progreso y organizar nuevas carreras resulte una experiencia conectada.',
+                  'The architecture serves a practical purpose: making competition, tracking progress and organizing new races one connected experience.'
+                )}
+              </p>
+              <div className="mt-7 grid gap-x-7 gap-y-5 sm:grid-cols-2">
+                {features.map(({ icon: Icon, title, text }) => (
+                  <div key={title} className="border-t border-black/10 pt-5">
+                    <Icon
+                      size={23}
+                      strokeWidth={1.6}
+                      className="text-[#b33448]"
+                      aria-hidden="true"
+                    />
+                    <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#555]">{text}</p>
+                  </div>
+                ))}
+              </div>
+              <figure className="mt-8">
+                <Image
+                  src="/projectd1.png"
+                  alt={t(
+                    'Captura de la biblioteca de circuitos de ProjectD',
+                    'Screenshot of the ProjectD track library'
+                  )}
+                  width={1904}
+                  height={922}
+                  sizes="(min-width:1024px) 65vw, 100vw"
+                  className="h-auto w-full rounded-[18px] border border-black/10 bg-[#f5f5f4] shadow-sm"
+                />
+                <figcaption className="mt-3 text-xs text-[#777]">
+                  {t(
+                    'Interfaz real del producto: biblioteca de circuitos.',
+                    'Actual product interface: track library.'
+                  )}
+                </figcaption>
+              </figure>
+            </section>
+
+            <section id="tecnologias" className={sectionClass}>
+              <Eyebrow>05 / {sections[4].label}</Eyebrow>
+              <h2 className={`mt-4 ${largeHeading}`}>
+                {t('El stack, por responsabilidad.', 'The stack, by responsibility.')}
+              </h2>
+              <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
+                {stack.map(({ icon: Icon, title, items }) => (
+                  <div
+                    key={title}
+                    className="grid gap-3 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-center"
+                  >
+                    <p className="flex items-center gap-3 text-sm font-semibold">
+                      <Icon
+                        size={19}
+                        strokeWidth={1.6}
+                        className="text-[#777]"
+                        aria-hidden="true"
+                      />
+                      {title}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full bg-[#f2f2f0] px-3 py-1.5 text-xs font-medium"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="impacto" className={sectionClass}>
+              <Eyebrow>06 / {sections[5].label}</Eyebrow>
+              <h2 className={`mt-4 ${largeHeading}`}>
+                {t('Una idea convertida en producto real.', 'An idea turned into a real product.')}
+              </h2>
+              <p className={`mt-5 max-w-[760px] ${body}`}>
+                {t(
+                  'En diciembre de 2026, ProjectD cuenta con 2.000 usuarios registrados, 70 usuarios activos y una comunidad de 1.600 miembros en Discord. Lo que comenzó en septiembre de 2025 es hoy un producto en funcionamiento que sigo desarrollando y operando.',
+                  'As of December 2026, ProjectD has 2,000 registered users, 70 active users and a Discord community of 1,600 members. What began in September 2025 is now a live product that I continue to develop and operate.'
+                )}
+              </p>
+              <p className="mt-4 text-base font-semibold leading-relaxed text-[#111110] sm:text-lg">
+                {t(
+                  'Esta experiencia me ha permitido trabajar en las distintas capas de un producto: diseño, desarrollo web, integración en tiempo real, automatización, pagos e infraestructura.',
+                  'This experience has let me work across the different layers of a product: design, web development, real-time integration, automation, payments and infrastructure.'
+                )}
+              </p>
+              <Link href={projectdUrl} className={`${pill} mt-7`}>
+                {t('Explorar ProjectD', 'Explore ProjectD')}{' '}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </section>
+          </article>
+        </div>
+
         <section className="bg-[#111110] text-white">
           <div
-            className={`${container} flex flex-wrap items-end justify-between gap-8 py-16 lg:py-24`}
+            className={`${container} grid items-end gap-8 py-16 lg:grid-cols-[1.5fr_auto] lg:py-24`}
           >
             <div>
-              <Label dark>Construyamos algo juntos</Label>
-              <h2 className={`mt-4 max-w-3xl ${heading}`}>De una idea a un producto real.</h2>
-              <p className="mt-5 max-w-md leading-relaxed text-white/65">
-                ¿Necesitas una plataforma, un SaaS o una integración a medida? Hablemos de lo que
-                quieres crear.
+              <Eyebrow dark>
+                {t('¿Tienes un proyecto en mente?', 'Have a project in mind?')}
+              </Eyebrow>
+              <h2 className={`mt-5 max-w-3xl ${largeHeading}`}>
+                {t('Construyamos la siguiente idea.', 'Let’s build the next idea.')}
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65">
+                {t(
+                  'Si necesitas una plataforma, un SaaS o una integración a medida, hablemos de cómo llevarla del concepto a producción.',
+                  'If you need a platform, SaaS product or custom integration, let’s talk about getting it from concept to production.'
+                )}
               </p>
             </div>
             <Link
-              href="/#contacto"
-              className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black hover:bg-[#e2e2e2]"
+              href={`${home}#contacto`}
+              className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#e2e2e2]"
             >
-              Cuéntame tu proyecto <ArrowUpRight size={17} />
+              {t('Cuéntame tu proyecto', 'Tell me about your project')}{' '}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <footer
             className={`${container} flex flex-wrap items-center justify-between gap-4 border-t border-white/15 py-7 text-sm text-white/65`}
           >
             <Link
-              href="/"
+              href={home}
               className="flex items-center gap-2 text-xl font-semibold tracking-tight text-white"
             >
               <Image
@@ -504,8 +791,12 @@ export default function ProjectDCaseStudy() {
               />{' '}
               codeporx.
             </Link>
-            <Link href="/#trabajo" className="inline-flex items-center gap-2 hover:text-white">
-              <ArrowLeft size={15} /> Todos los proyectos
+            <Link
+              href={`${home}#trabajo`}
+              className="inline-flex items-center gap-2 hover:text-white"
+            >
+              <ArrowLeft size={15} aria-hidden="true" />
+              {t('Todos los proyectos', 'All work')}
             </Link>
           </footer>
         </section>

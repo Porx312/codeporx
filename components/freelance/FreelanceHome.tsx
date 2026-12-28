@@ -57,7 +57,7 @@ const jsonLd = {
   ],
 }
 
-const serviceGroups = [
+const serviceGroupsEs = [
   {
     title: 'Web y producto',
     category: '01 / Construcción',
@@ -88,7 +88,7 @@ const serviceGroups = [
   },
 ]
 
-const steps = [
+const stepsEs = [
   {
     n: '01',
     title: 'Entender el negocio',
@@ -123,43 +123,163 @@ function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?:
 const primary =
   'inline-flex w-fit items-center justify-center gap-3 rounded-full bg-[#111110] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#383838] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
 
-export default function FreelanceHome() {
+const serviceGroupsEn = [
+  {
+    title: 'Web & product',
+    category: '01 / Build',
+    icon: Globe2,
+    body: 'Landing pages, web apps and SaaS products that communicate your offer and are built to grow.',
+    tags: ['Web development', 'Digital product'],
+  },
+  {
+    title: 'Marketing & conversion',
+    category: '02 / Growth',
+    icon: ChartNoAxesCombined,
+    body: 'Campaigns and SEO with a website that connects the ad to a clear action.',
+    tags: ['Meta Ads', 'SEO', 'Funnels'],
+  },
+  {
+    title: 'Automation',
+    category: '03 / Operations',
+    icon: Workflow,
+    body: 'Connect forms, tools and Discord to reduce manual work and respond faster.',
+    tags: ['Integrations', 'Bots', 'Workflows'],
+  },
+  {
+    title: 'Infrastructure',
+    category: '04 / Deployment',
+    icon: Server,
+    body: 'From code to server: launch, configure and maintain your product.',
+    tags: ['VPS', 'Linux', 'Docker'],
+  },
+]
+
+const stepsEn = [
+  {
+    n: '01',
+    title: 'Understand the business',
+    text: 'We define what you need, who it is for and the next step for your customer.',
+  },
+  {
+    n: '02',
+    title: 'Design and build',
+    text: 'We create a clear, fast experience that works on every screen.',
+  },
+  {
+    n: '03',
+    title: 'Launch and improve',
+    text: 'We deploy, measure and refine based on real results.',
+  },
+]
+
+const englishServices: Record<string, { title: string; summary: string }> = {
+  web: { title: 'Web development', summary: 'Landing pages, web applications and SaaS.' },
+  meta: { title: 'Meta Ads', summary: 'Meta campaigns that lead to a page designed to convert.' },
+  seo: {
+    title: 'SEO',
+    summary: 'Build a site people can discover without relying only on paid advertising.',
+  },
+  funnels: {
+    title: 'Funnels and automation',
+    summary: 'From the first click to contact or sale, with workflows that keep it moving.',
+  },
+  discord: { title: 'Discord', summary: 'Custom bots and server management.' },
+  servers: {
+    title: 'Servers and VPS',
+    summary: 'Linux, VPS and the operation of deployed products.',
+  },
+  product: {
+    title: 'Product development',
+    summary: 'Take an idea all the way to a working product.',
+  },
+}
+
+const groupNames: Record<string, string> = {
+  lenguajes: 'Languages and frameworks',
+  backend: 'Backend and infrastructure',
+  herramientas: 'Tools',
+  ia: 'AI',
+}
+
+export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  const en = lang === 'en'
+  const t = (es: string, english: string) => (en ? english : es)
+  const home = en ? '/en' : '/'
+  const serviceGroups = en ? serviceGroupsEn : serviceGroupsEs
+  const steps = en ? stepsEn : stepsEs
   return (
-    <div className="min-h-screen bg-white font-sans text-[#111110] selection:bg-black selection:text-white">
+    <div
+      lang={lang}
+      className="min-h-screen bg-white font-sans text-[#111110] selection:bg-black selection:text-white"
+    >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            en
+              ? {
+                  ...jsonLd,
+                  '@graph': jsonLd['@graph'].map((node) => ({
+                    ...node,
+                    description:
+                      'Independent web development, digital products, campaigns and infrastructure in Barcelona.',
+                    ...(node['@type'] === 'Person'
+                      ? {
+                          jobTitle: 'Independent full-stack developer',
+                          knowsAbout: [
+                            'Web development',
+                            'Next.js',
+                            'TypeScript',
+                            'Meta Ads',
+                            'SEO',
+                            'Sales funnels',
+                            'Automation',
+                            'Discord',
+                            'Server administration',
+                          ],
+                        }
+                      : {}),
+                  })),
+                }
+              : jsonLd
+          ),
+        }}
       />
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-black focus:px-4 focus:py-2 focus:text-white"
       >
-        Saltar al contenido
+        {t('Saltar al contenido', 'Skip to content')}
       </a>
-      <SiteHeader />
+      <SiteHeader lang={lang} />
       <main id="contenido">
         <section
           id="inicio"
           className="mx-auto max-w-[1376px] scroll-mt-24 px-5 pb-12 pt-12 sm:px-8 md:pt-20 lg:px-12 lg:pb-20"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Eyebrow>Desarrollo independiente · Barcelona</Eyebrow>
+            <Eyebrow>
+              {t('Desarrollo independiente · Barcelona', 'Independent development · Barcelona')}
+            </Eyebrow>
             <span className="text-xs font-medium text-[#686868]">
-              Diseño · Desarrollo · Crecimiento
+              {t('Diseño · Desarrollo · Crecimiento', 'Design · Development · Growth')}
             </span>
           </div>
           <div className="mt-7 grid items-end gap-7 lg:grid-cols-[minmax(0,1.8fr)_minmax(260px,0.65fr)] lg:gap-12">
             <h1 className="max-w-[890px] text-[clamp(3.1rem,7.2vw,7rem)] font-semibold leading-[0.9] tracking-[-0.085em]">
-              Webs que
-              <br /> <span className="text-[#111110]">impulsan ventas.</span>
+              {t('Webs que', 'Websites that')}
+              <br /> <span className="text-[#111110]">{t('impulsan ventas.', 'drive sales.')}</span>
             </h1>
             <div className="pb-1 lg:pb-3">
               <p className="max-w-sm text-base leading-relaxed text-[#555] md:text-lg">
-                Soy Jose Blanco. Diseño y desarrollo productos digitales, landing pages y sistemas
-                que ayudan a convertir visitas en oportunidades reales.
+                {t(
+                  'Soy Jose Blanco. Diseño y desarrollo productos digitales, landing pages y sistemas que ayudan a convertir visitas en oportunidades reales.',
+                  'I’m Jose Blanco. I design and develop digital products, landing pages and systems that help turn visitors into real business opportunities.'
+                )}
               </p>
-              <Link href="/#contacto" className={`${primary} mt-5`}>
-                Cuéntame tu proyecto <ArrowUpRight size={17} aria-hidden="true" />
+              <Link href={`${home}#contacto`} className={`${primary} mt-5`}>
+                {t('Cuéntame tu proyecto', 'Tell me about your project')}{' '}
+                <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -167,7 +287,10 @@ export default function FreelanceHome() {
             <div className="relative h-[260px] w-full sm:h-[390px] lg:h-[465px]">
               <Image
                 src="/codeporx-studio.webp"
-                alt="Un espacio de trabajo digital minimalista, con un portátil y luz natural"
+                alt={t(
+                  'Un espacio de trabajo digital minimalista, con un portátil y luz natural',
+                  'A minimal digital workspace with a laptop and natural light'
+                )}
                 fill
                 priority
                 sizes="100vw"
@@ -178,22 +301,25 @@ export default function FreelanceHome() {
             <div className="relative z-10 mx-3 -mt-12 mb-3 overflow-hidden rounded-[20px] bg-white shadow-[0_8px_38px_#00000012] sm:absolute sm:bottom-6 sm:left-6 sm:mx-0 sm:mb-0 sm:w-[350px] lg:bottom-8 lg:left-8 lg:w-[390px]">
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between text-xs font-semibold">
-                  <span>Un solo proceso.</span>
+                  <span>{t('Un solo proceso.', 'One clear process.')}</span>
                   <Layers3 size={18} aria-hidden="true" />
                 </div>
                 <div className="my-4 h-px bg-black/10" />
                 <h2 className="text-2xl font-semibold leading-none tracking-[-0.045em]">
-                  De la idea al lanzamiento.
+                  {t('De la idea al lanzamiento.', 'From idea to launch.')}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#656565]">
-                  Estrategia, diseño y código trabajan juntos. Sin depender de soluciones genéricas.
+                  {t(
+                    'Estrategia, diseño y código trabajan juntos. Sin depender de soluciones genéricas.',
+                    'Strategy, design and code work together. No generic solutions.'
+                  )}
                 </p>
               </div>
               <Link
-                href="/#servicios"
+                href={`${home}#servicios`}
                 className="flex items-center justify-between bg-[#111110] px-5 py-4 text-sm font-medium text-white sm:px-6"
               >
-                <span>Descubre mis servicios</span>
+                <span>{t('Descubre mis servicios', 'Explore my services')}</span>
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
@@ -202,12 +328,17 @@ export default function FreelanceHome() {
             </span>
           </div>
           <div className="mt-5 flex items-center justify-between gap-3 border-b border-black/10 pb-5 text-xs text-[#666]">
-            <span>Desarrollo a medida. Enfoque en resultados.</span>
+            <span>
+              {t(
+                'Desarrollo a medida. Enfoque en resultados.',
+                'Custom development. Focused on results.'
+              )}
+            </span>
             <Link
               href="#trabajo"
               className="inline-flex items-center gap-2 font-semibold text-black"
             >
-              Ver trabajo <ArrowDown size={14} />
+              {t('Ver trabajo', 'See my work')} <ArrowDown size={14} />
             </Link>
           </div>
         </section>
@@ -218,15 +349,17 @@ export default function FreelanceHome() {
         >
           <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
             <div>
-              <Eyebrow>Servicios</Eyebrow>
+              <Eyebrow>{t('Servicios', 'Services')}</Eyebrow>
               <h2 className="mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.7rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
-                Todo lo que necesitas
-                <br className="hidden md:block" /> para avanzar.
+                {t('Todo lo que necesitas', 'Everything you need')}
+                <br className="hidden md:block" /> {t('para avanzar.', 'to move forward.')}
               </h2>
             </div>
             <p className="max-w-md leading-relaxed text-[#666]">
-              No necesitas contratar a alguien para cada pieza. Puedo ayudarte a conectar la web, la
-              adquisición de clientes y la parte técnica de tu negocio.
+              {t(
+                'No necesitas contratar a alguien para cada pieza. Puedo ayudarte a conectar la web, la adquisición de clientes y la parte técnica de tu negocio.',
+                'You don’t need a different person for every piece. I can help connect your website, customer acquisition and the technical side of your business.'
+              )}
             </p>
           </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -261,12 +394,16 @@ export default function FreelanceHome() {
             ))}
           </div>
           <details className="mt-5 rounded-[18px] border border-black/10 px-5 py-4">
-            <summary className="cursor-pointer font-semibold">Ver todos los servicios</summary>
+            <summary className="cursor-pointer font-semibold">
+              {t('Ver todos los servicios', 'See all services')}
+            </summary>
             <ul className="mt-5 grid gap-5 md:grid-cols-2">
               {services.map((s) => (
                 <li key={s.id} className="border-t border-black/10 pt-4">
-                  <h3 className="font-semibold">{s.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#555]">{s.summary}</p>
+                  <h3 className="font-semibold">{en ? englishServices[s.id].title : s.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#555]">
+                    {en ? englishServices[s.id].summary : s.summary}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -277,15 +414,18 @@ export default function FreelanceHome() {
           <div className="mx-auto max-w-[1376px] px-5 sm:px-8 lg:px-12">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <Eyebrow>Trabajo seleccionado</Eyebrow>
+                <Eyebrow>{t('Trabajo seleccionado', 'Selected work')}</Eyebrow>
                 <h2 className="mt-4 text-[clamp(2.4rem,5vw,4.7rem)] font-semibold leading-none tracking-[-0.065em]">
-                  Menos promesas.
+                  {t('Menos promesas.', 'Less talk.')}
                   <br />
-                  Más trabajo real.
+                  {t('Más trabajo real.', 'More real work.')}
                 </h2>
               </div>
               <p className="max-w-sm leading-relaxed text-[#666]">
-                Productos que he diseñado, programado y llevado a producción.
+                {t(
+                  'Productos que he diseñado, programado y llevado a producción.',
+                  'Products I have designed, developed and brought into production.'
+                )}
               </p>
             </div>
             <article className="mt-10 grid overflow-hidden rounded-[28px] bg-[#111110] text-white lg:grid-cols-[1.35fr_1fr]">
@@ -300,7 +440,10 @@ export default function FreelanceHome() {
                   </div>
                   <Image
                     src="/projectd2.png"
-                    alt="ProjectD, captura de la interfaz de análisis y circuitos"
+                    alt={t(
+                      'ProjectD, captura de la interfaz de análisis y circuitos',
+                      'ProjectD circuit analysis interface'
+                    )}
                     width={1904}
                     height={922}
                     sizes="(min-width: 1024px) 700px, 95vw"
@@ -310,7 +453,10 @@ export default function FreelanceHome() {
                 <div className="relative ml-auto mt-[-5%] w-[66%] overflow-hidden rounded-[12px] border border-white/10 shadow-2xl">
                   <Image
                     src="/projectd1.png"
-                    alt="ProjectD, captura de la biblioteca de circuitos"
+                    alt={t(
+                      'ProjectD, captura de la biblioteca de circuitos',
+                      'ProjectD circuit library'
+                    )}
                     width={1904}
                     height={922}
                     sizes="(min-width: 1024px) 400px, 66vw"
@@ -319,31 +465,39 @@ export default function FreelanceHome() {
                 </div>
               </div>
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                <Eyebrow dark>Producto propio · Sim racing</Eyebrow>
+                <Eyebrow dark>
+                  {t('Producto propio · Sim racing', 'Independent product · Sim racing')}
+                </Eyebrow>
                 <h3 className="mt-5 text-[clamp(2.8rem,5vw,4.6rem)] font-semibold leading-none tracking-[-0.07em]">
                   ProjectD<span className="text-white/40">.</span>
                 </h3>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
-                  Una plataforma competitiva para Assetto Corsa. Rankings, partidas, herramientas
-                  para pilotos y una comunidad alrededor de las carreras.
+                  {t(
+                    'Una plataforma competitiva para Assetto Corsa. Rankings, partidas, herramientas para pilotos y una comunidad alrededor de las carreras.',
+                    'A competitive platform for Assetto Corsa: leaderboards, racing sessions, driver tools and a community built around driving.'
+                  )}
                 </p>
                 <div className="mt-7 flex flex-wrap gap-2">
-                  {['Next.js', 'TypeScript', 'Backend', 'Tiempo real', 'Infraestructura'].map(
-                    (t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-white/80"
-                      >
-                        {t}
-                      </span>
-                    )
-                  )}
+                  {[
+                    'Next.js',
+                    'TypeScript',
+                    'Backend',
+                    t('Tiempo real', 'Real time'),
+                    t('Infraestructura', 'Infrastructure'),
+                  ].map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-white/80"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
                 <div className="mt-7 grid grid-cols-3 gap-3 border-t border-white/15 pt-5">
                   {[
-                    ['2.000', 'Registrados'],
-                    ['70', 'Activos'],
-                    ['1.600', 'Discord'],
+                    [t('2.000', '2,000'), t('Registrados', 'Registered')],
+                    ['70', t('Activos', 'Active')],
+                    [t('1.600', '1,600'), 'Discord'],
                   ].map(([value, label]) => (
                     <div key={label}>
                       <p className="text-xl font-semibold tracking-tight sm:text-2xl">{value}</p>
@@ -353,16 +507,16 @@ export default function FreelanceHome() {
                 </div>
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <Link
-                    href="/proyectos/projectd"
+                    href={en ? '/en/projects/projectd' : '/proyectos/projectd'}
                     className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-black hover:bg-[#e2e2e2]"
                   >
-                    Ver caso de estudio <ArrowRight size={17} />
+                    {t('Ver caso de estudio', 'Read the case study')} <ArrowRight size={17} />
                   </Link>
                   <Link
                     href={projectdUrl}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-white/85 underline underline-offset-4"
                   >
-                    Visitar ProjectD <ArrowUpRight size={15} />
+                    {t('Visitar ProjectD', 'Visit ProjectD')} <ArrowUpRight size={15} />
                   </Link>
                 </div>
               </div>
@@ -376,25 +530,32 @@ export default function FreelanceHome() {
         >
           <div className="grid gap-10 lg:grid-cols-[0.92fr_1fr] lg:gap-16">
             <div>
-              <Eyebrow>Capacidad técnica</Eyebrow>
+              <Eyebrow>{t('Capacidad técnica', 'Technical expertise')}</Eyebrow>
               <h2 className="mt-4 text-[clamp(2.35rem,4.5vw,4.2rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
-                El código detrás de una buena experiencia.
+                {t(
+                  'El código detrás de una buena experiencia.',
+                  'The code behind a great experience.'
+                )}
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-[#666]">
-                Trabajo con herramientas modernas para diseñar, programar, desplegar y mantener
-                productos completos. Elegir la tecnología adecuada también es parte del trabajo.
+                {t(
+                  'Trabajo con herramientas modernas para diseñar, programar, desplegar y mantener productos completos. Elegir la tecnología adecuada también es parte del trabajo.',
+                  'I use modern tools to design, build, deploy and maintain complete products. Choosing the right technology is part of the job.'
+                )}
               </p>
               <Link
                 href={githubUrl}
                 className="mt-6 inline-flex items-center gap-2 font-semibold underline underline-offset-4"
               >
-                Ver mi GitHub <ArrowUpRight size={16} />
+                {t('Ver mi GitHub', 'Explore my GitHub')} <ArrowUpRight size={16} />
               </Link>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {logoGroups.map((group) => (
                 <div key={group.id} className="rounded-[20px] border border-black/10 p-5">
-                  <h3 className="text-sm font-semibold tracking-tight">{group.title}</h3>
+                  <h3 className="text-sm font-semibold tracking-tight">
+                    {en ? groupNames[group.id] : group.title}
+                  </h3>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {group.tools.map((tool) => (
                       <span
@@ -426,13 +587,15 @@ export default function FreelanceHome() {
         >
           <div className="grid gap-8 rounded-[28px] bg-[#f4f4f3] p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:p-12">
             <div>
-              <Eyebrow>Cómo trabajo</Eyebrow>
+              <Eyebrow>{t('Cómo trabajo', 'How I work')}</Eyebrow>
               <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.8rem)] font-semibold leading-none tracking-[-0.06em]">
-                Un proceso claro, contigo.
+                {t('Un proceso claro, contigo.', 'A clear process, together.')}
               </h2>
               <p className="mt-5 max-w-sm leading-relaxed text-[#555]">
-                Soy Jose, desarrollador full stack autodidacta en Barcelona. Me gusta construir,
-                entender el negocio y participar en cada etapa del producto.
+                {t(
+                  'Soy Jose, desarrollador full stack autodidacta en Barcelona. Me gusta construir, entender el negocio y participar en cada etapa del producto.',
+                  'I’m Jose, a self-taught full-stack developer based in Barcelona. I like building things, understanding the business and taking part in every stage of a product.'
+                )}
               </p>
             </div>
             <ol className="space-y-4">
@@ -454,21 +617,24 @@ export default function FreelanceHome() {
         <section id="contacto" className="scroll-mt-24 bg-[#111110] text-white">
           <div className="mx-auto grid max-w-[1376px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:px-12 lg:py-24">
             <div>
-              <Eyebrow dark>Hablemos</Eyebrow>
+              <Eyebrow dark>{t('Hablemos', 'Let’s talk')}</Eyebrow>
               <h2 className="mt-4 max-w-3xl text-[clamp(3rem,7vw,6.6rem)] font-semibold leading-[.9] tracking-[-0.08em]">
-                ¿Qué vamos a construir?
+                {t('¿Qué vamos a construir?', 'What shall we build?')}
               </h2>
               <p className="mt-5 max-w-md text-white/65">
-                Cuéntame qué tienes en mente, qué quieres conseguir y en qué punto estás.
+                {t(
+                  'Cuéntame qué tienes en mente, qué quieres conseguir y en qué punto estás.',
+                  'Tell me what you have in mind, what you want to achieve and where you are today.'
+                )}
               </p>
               <a
                 href={`mailto:${contactEmail}`}
                 className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black hover:bg-[#e2e2e2]"
               >
-                Empezar una conversación <ArrowUpRight size={18} />
+                {t('Empezar una conversación', 'Start a conversation')} <ArrowUpRight size={18} />
               </a>
             </div>
-            <ContactLinks />
+            <ContactLinks lang={lang} />
           </div>
         </section>
       </main>
@@ -491,19 +657,19 @@ export default function FreelanceHome() {
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75">
             <li>
-              <Link href="/#servicios">Servicios</Link>
+              <Link href={`${home}#servicios`}>{t('Servicios', 'Services')}</Link>
             </li>
             <li>
-              <Link href="/#trabajo">Proyectos</Link>
+              <Link href={`${home}#trabajo`}>{t('Proyectos', 'Work')}</Link>
             </li>
             <li>
-              <Link href="/blog">Blog</Link>
+              <Link href={en ? '/en/blog' : '/blog'}>{en ? 'Writing' : 'Blog'}</Link>
             </li>
             <li>
               <Link href={githubUrl}>GitHub</Link>
             </li>
             <li>
-              <Link href="/#contacto">Contacto</Link>
+              <Link href={`${home}#contacto`}>{t('Contacto', 'Contact')}</Link>
             </li>
           </ul>
         </div>
