@@ -104,12 +104,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
         color="#5bbad5"
       />
-      <meta name="msapplication-TileColor" content="#f3efe6" />
-      <meta name="theme-color" content="#f3efe6" />
+      <meta name="msapplication-TileColor" content="#ffffff" />
+      <meta name="theme-color" content="#ffffff" />
       <meta name="google-site-verification" content="Gk-A4Ed3U-8D4TRVP_g-o-otIW7fgeZKmi0ItFcH0hw" />
       <meta name="google-adsense-account" content="ca-pub-8242522331176450"></meta>
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-[#f3efe6] text-[#161513] antialiased selection:bg-[#161513] selection:text-[#f3efe6]">
+      <body className="bg-white text-[#111110] antialiased selection:bg-[#111110] selection:text-white">
         <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
         <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
           {children}
