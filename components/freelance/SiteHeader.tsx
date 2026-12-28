@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Link from '@/components/Link'
 import SearchButton from '@/components/SearchButton'
@@ -25,11 +26,9 @@ export default function SiteHeader() {
         >
           <span
             aria-hidden="true"
-            className="grid h-8 w-8 place-items-center rounded-full bg-[#111110] text-white"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[#111110]"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M4 5L12 12L4 19V5ZM20 5L12 12L20 19V5Z" fill="currentColor" />
-            </svg>
+            <Image src="/codeporx-mark.png" alt="" width={24} height={19} className="h-auto w-6" />
           </span>
           codeporx<span className="-ml-2 text-[#777]">.</span>
         </Link>
