@@ -339,12 +339,32 @@ export default function FreelanceHome() {
                     )
                   )}
                 </div>
-                <Link
-                  href={projectdUrl}
-                  className="mt-9 inline-flex w-fit items-center gap-3 rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-black hover:bg-[#e2e2e2]"
-                >
-                  Visitar ProjectD <ArrowUpRight size={17} />
-                </Link>
+                <div className="mt-7 grid grid-cols-3 gap-3 border-t border-white/15 pt-5">
+                  {[
+                    ['2.000', 'Registrados'],
+                    ['70', 'Activos'],
+                    ['1.600', 'Discord'],
+                  ].map(([value, label]) => (
+                    <div key={label}>
+                      <p className="text-xl font-semibold tracking-tight sm:text-2xl">{value}</p>
+                      <p className="mt-1 text-[11px] text-white/65">{label}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/proyectos/projectd"
+                    className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-black hover:bg-[#e2e2e2]"
+                  >
+                    Ver caso de estudio <ArrowRight size={17} />
+                  </Link>
+                  <Link
+                    href={projectdUrl}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-white/85 underline underline-offset-4"
+                  >
+                    Visitar ProjectD <ArrowUpRight size={15} />
+                  </Link>
+                </div>
               </div>
             </article>
           </div>
@@ -455,7 +475,14 @@ export default function FreelanceHome() {
       <footer className="bg-[#111110] text-white">
         <div className="mx-auto flex max-w-[1376px] flex-col gap-6 border-t border-white/15 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
           <div>
-            <p className="text-2xl font-semibold tracking-[-0.06em]">
+            <p className="flex items-center gap-2 text-2xl font-semibold tracking-[-0.06em]">
+              <Image
+                src="/codeporx-mark.png"
+                alt=""
+                width={31}
+                height={24}
+                className="h-auto w-[31px]"
+              />
               codeporx<span className="text-white/40">.</span>
             </p>
             <p className="mt-1 text-xs text-white/50">
