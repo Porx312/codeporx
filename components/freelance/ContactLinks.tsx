@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { contactEmail, discordHandle } from '@/data/freelance'
 
-export default function ContactLinks() {
+export default function ContactLinks({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  const en = lang === 'en'
   const [copied, setCopied] = useState(false)
 
   async function copyDiscord() {
@@ -34,9 +35,9 @@ export default function ContactLinks() {
             type="button"
             onClick={copyDiscord}
             className="rounded-full border border-white/20 px-3 py-1.5 text-sm text-white hover:bg-white/10"
-            aria-label={`Copiar el usuario de Discord ${discordHandle}`}
+            aria-label={`${en ? 'Copy Discord username' : 'Copiar el usuario de Discord'} ${discordHandle}`}
           >
-            {copied ? 'Copiado' : 'Copiar'}
+            {copied ? (en ? 'Copied' : 'Copiado') : en ? 'Copy' : 'Copiar'}
           </button>
         </span>
       </li>

@@ -14,10 +14,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.lastmod || post.date,
     }))
 
-  const routes = ['', 'blog', 'tags', 'proyectos/projectd'].map((route) => ({
-    url: `${siteUrl}/${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-  }))
+  const lastModified = new Date().toISOString().split('T')[0]
+  const localizedPairs = [
+    ['', 'en'],
+    ['blog', 'en/blog'],
+    ['proyectos/projectd', 'en/projects/projectd'],
+  ]
+  const routes = localizedPairs.flatMap(([es, en]) =>
+    [es, en].map((route) => ({
+      url: `${siteUrl}/${route}`,
+      lastModified,
+      alternates: { languages: { es: `${siteUrl}/${es}`, en: `${siteUrl}/${en}` } },
+    }))
+  )
+  const tagRoute = { url: `${siteUrl}/tags`, lastModified }
 
-  return [...routes, ...blogRoutes]
+  return [...routes, tagRoute, ...blogRoutes]
 }
