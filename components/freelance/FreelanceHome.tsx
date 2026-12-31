@@ -205,26 +205,31 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               </Link>
             </div>
             <article className="flex flex-col justify-between gap-8 rounded-3xl bg-[#eeeee9] p-7 sm:p-10">
-              <Eyebrow>{t('Industria · Web y Meta Ads', 'Industrial · Web & Meta Ads')}</Eyebrow>
+              <Eyebrow>{t('Industria · Meta Ads', 'Industrial · Meta Ads')}</Eyebrow>
               <div>
                 <h2 className="max-w-sm text-4xl font-semibold leading-none tracking-[-.055em] sm:text-5xl">
-                  Energía Nuevo Oriente
+                  ENO
                 </h2>
                 <p className="mt-4 max-w-md text-neutral-600">
                   {t(
-                    'Una web para presentar equipos industriales y una campaña para llegar a potenciales compradores.',
-                    'A website showcasing industrial equipment and an ad campaign to reach prospective buyers.'
+                    'Para Energía Nuevo Oriente desarrollé una landing con el píxel de Meta y gestioné campañas de captación de clientes industriales.',
+                    'I built a landing page with Meta Pixel for Energía Nuevo Oriente and managed campaigns to reach industrial buyers.'
                   )}
                 </p>
               </div>
               <div>
-                <div className="grid grid-cols-2 gap-3 border-t border-black/15 pt-5">
+                <div className="grid gap-3 border-t border-black/15 pt-5 min-[420px]:grid-cols-2 lg:grid-cols-[1fr_1.2fr]">
                   {[
-                    ['37', t('Contactos de campaña', 'Campaign leads')],
-                    [t('0,97 USD', '$0.97'), t('Por contacto', 'Per lead')],
+                    [t('+1.100 USD', '$1,100+'), t('Inversión acumulada', 'Total ad spend')],
+                    [
+                      t('0,20–0,30 USD', '$0.20–$0.30'),
+                      t('Por lead en campañas destacadas', 'Per lead in selected campaigns'),
+                    ],
                   ].map(([v, k]) => (
                     <div key={k}>
-                      <strong className="text-2xl tracking-tight sm:text-3xl">{v}</strong>
+                      <strong className="text-xl tracking-tight sm:text-2xl lg:text-xl xl:text-2xl">
+                        {v}
+                      </strong>
                       <p className="mt-1 text-sm text-neutral-600">{k}</p>
                     </div>
                   ))}
