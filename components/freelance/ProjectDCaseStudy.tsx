@@ -50,9 +50,11 @@ function caseMetadata(lang: Lang): Metadata {
       url: canonical,
       locale: en ? 'en_US' : 'es_ES',
       alternateLocale: en ? 'es_ES' : 'en_US',
-      images: [{ url: '/projectd2.png', alt: en ? 'ProjectD interface' : 'Interfaz de ProjectD' }],
+      images: [
+        { url: '/projectd-poster.webp', alt: en ? 'ProjectD interface' : 'Interfaz de ProjectD' },
+      ],
     },
-    twitter: { card: 'summary_large_image', title, description, images: ['/projectd2.png'] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/projectd-poster.webp'] },
   }
 }
 
@@ -659,21 +661,51 @@ export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {})
                 ))}
               </div>
               <figure className="mt-8">
-                <Image
-                  src="/projectd1.png"
-                  alt={t(
-                    'Captura de la biblioteca de circuitos de ProjectD',
-                    'Screenshot of the ProjectD track library'
-                  )}
-                  width={1904}
-                  height={922}
-                  sizes="(min-width:1024px) 65vw, 100vw"
-                  className="h-auto w-full rounded-[18px] border border-black/10 bg-[#f5f5f4] shadow-sm"
-                />
-                <figcaption className="mt-3 text-xs text-[#777]">
+                <div className="overflow-hidden rounded-[22px] bg-gradient-to-br from-[#242833] via-[#13151d] to-[#090a0d] p-5 text-white sm:p-8">
+                  <div className="flex items-center justify-between border-b border-white/15 pb-4 text-xs font-semibold uppercase tracking-widest">
+                    <span>ProjectD / HUD</span>
+                    <span className="text-white/70">Assetto Corsa</span>
+                  </div>
+                  <Image
+                    src="/projectd-battle.png"
+                    alt={t(
+                      'Marcador de una batalla entre dos pilotos',
+                      'Head-to-head battle scoreboard'
+                    )}
+                    width={800}
+                    height={267}
+                    sizes="(min-width:1024px) 540px, 85vw"
+                    className="mx-auto mt-5 h-auto w-full max-w-[540px]"
+                  />
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Image
+                      src="/projectd-timer.png"
+                      alt={t(
+                        'Cronómetro e indicadores de penalización',
+                        'Run timer and strike indicators'
+                      )}
+                      width={1000}
+                      height={563}
+                      sizes="(min-width:640px) 340px, 85vw"
+                      className="h-auto w-full"
+                    />
+                    <Image
+                      src="/projectd-drift.png"
+                      alt={t(
+                        'Puntuación, multiplicador y ángulo de derrape',
+                        'Drift score, multiplier and angle'
+                      )}
+                      width={1000}
+                      height={563}
+                      sizes="(min-width:640px) 340px, 85vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                </div>
+                <figcaption className="mt-3 text-sm text-neutral-600">
                   {t(
-                    'Interfaz real del producto: biblioteca de circuitos.',
-                    'Actual product interface: track library.'
+                    'Dentro del juego, el piloto puede seguir el duelo, comprobar su tiempo y ver cómo cambia su puntuación de drift.',
+                    'Drivers can track a duel, check their time and follow their drift score without leaving the game.'
                   )}
                 </figcaption>
               </figure>

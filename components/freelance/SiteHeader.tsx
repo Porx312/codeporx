@@ -1,5 +1,6 @@
 'use client'
 
+import { legalRoutes } from '@/data/legalRoutes'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
@@ -11,6 +12,8 @@ type Language = 'es' | 'en'
 
 function languagePath(pathname: string, language: Language) {
   const clean = pathname.replace(/\/$/, '') || '/'
+  const legal = legalRoutes.find((route) => route.es === clean || route.en === clean)
+  if (legal) return legal[language]
   if (clean === '/proyectos/eno' || clean === '/en/projects/eno')
     return language === 'en' ? '/en/projects/eno' : '/proyectos/eno'
   if (language === 'en') {

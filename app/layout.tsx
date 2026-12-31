@@ -1,10 +1,10 @@
-import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
+import PrivacyControls from '@/components/PrivacyControls'
 import 'css/tailwind.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
-import { Analytics, AnalyticsConfig } from 'pliny/analytics'
+
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import siteMetadata from '@/data/siteMetadata'
 import { Metadata } from 'next'
@@ -111,11 +111,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="google-adsense-account" content="ca-pub-8242522331176450"></meta>
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-white text-[#111110] antialiased selection:bg-[#111110] selection:text-white">
-        <VercelAnalytics />
-        <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
         <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
           {children}
         </SearchProvider>
+        <PrivacyControls
+          googleId={siteMetadata.analytics?.googleAnalytics?.googleAnalyticsId ?? ''}
+        />
       </body>
     </html>
   )

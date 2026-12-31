@@ -1,3 +1,4 @@
+import { legalRoutes } from '@/data/legalRoutes'
 import { MetadataRoute } from 'next'
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const lastModified = new Date().toISOString().split('T')[0]
   const localizedPairs = [
+    ...legalRoutes.map(({ es, en }) => [es.slice(1), en.slice(1)]),
     ['', 'en'],
     ['blog', 'en/blog'],
     ['proyectos/projectd', 'en/projects/projectd'],

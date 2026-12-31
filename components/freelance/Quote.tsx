@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState, type FormEvent } from 'react'
+import { analyticsAllowed } from '@/components/PrivacyControls'
 import { track } from '@vercel/analytics'
 import { offers, budgets } from '@/data/offers'
 import { contactEmail } from '@/data/freelance'
@@ -13,7 +14,7 @@ export default function Quote({ lang }: { lang: 'es' | 'en' }) {
       const id = location.hash.slice(1)
       if (offers.some((o) => o.id === id)) {
         setService(id)
-        track('Select service', { service: id })
+        if (analyticsAllowed()) track('Select service', { service: id })
       }
     }
     choose()
@@ -42,7 +43,7 @@ export default function Quote({ lang }: { lang: 'es' | 'en' }) {
       setState('error')
       return
     }
-    track('Quote submitted', { service, lang })
+    if (analyticsAllowed()) track('Quote submitted', { service, lang })
   }
   const field =
     'mt-2 block w-full min-w-0 rounded-xl border border-black/15 bg-white p-3 text-base font-normal text-black focus:border-black focus:ring-black'
@@ -121,7 +122,15 @@ export default function Quote({ lang }: { lang: 'es' | 'en' }) {
           'José Blanco usará estos datos para responder a tu consulta por correo. Puedes pedir su eliminación escribiendo a',
           'José Blanco will use your details to answer by email. To request deletion, contact'
         )}{' '}
-        {contactEmail}.
+        {contactEmail}.{' '}
+        <a
+          className="underline"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={lang === 'en' ? '/en/privacy' : '/privacidad'}
+        >
+          {t('Política de privacidad', 'Privacy policy')} ↗
+        </a>
       </p>
       <button
         disabled={state === 'sending'}
