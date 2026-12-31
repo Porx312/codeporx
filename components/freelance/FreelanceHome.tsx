@@ -205,26 +205,23 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               </Link>
             </div>
             <article className="flex flex-col justify-between gap-8 rounded-3xl bg-[#eeeee9] p-7 sm:p-10">
-              <Eyebrow>{t('Industria · Meta Ads', 'Industrial · Meta Ads')}</Eyebrow>
+              <Eyebrow>{t('Industria · Diseño web', 'Industrial · Web design')}</Eyebrow>
               <div>
                 <h2 className="max-w-sm text-4xl font-semibold leading-none tracking-[-.055em] sm:text-5xl">
                   ENO
                 </h2>
                 <p className="mt-4 max-w-md text-neutral-600">
                   {t(
-                    'Para Energía Nuevo Oriente desarrollé una landing con el píxel de Meta y gestioné campañas de captación de clientes industriales.',
-                    'I built a landing page with Meta Pixel for Energía Nuevo Oriente and managed campaigns to reach industrial buyers.'
+                    'Una página para que los visitantes de Energía Nuevo Oriente encuentren el servicio que buscan y puedan pedir una cotización.',
+                    'A landing page that helps visitors to Energía Nuevo Oriente find a service and request a quote.'
                   )}
                 </p>
               </div>
               <div>
                 <div className="grid gap-3 border-t border-black/15 pt-5 min-[420px]:grid-cols-2 lg:grid-cols-[1fr_1.2fr]">
                   {[
-                    [t('+1.100 USD', '$1,100+'), t('Inversión acumulada', 'Total ad spend')],
-                    [
-                      t('0,20–0,30 USD', '$0.20–$0.30'),
-                      t('Por lead en campañas destacadas', 'Per lead in selected campaigns'),
-                    ],
+                    [t('Diseño', 'Design'), t('Página de servicios', 'Service page')],
+                    [t('Desarrollo', 'Development'), t('Solicitud de cotización', 'Quote request')],
                   ].map(([v, k]) => (
                     <div key={k}>
                       <strong className="text-xl tracking-tight sm:text-2xl lg:text-xl xl:text-2xl">

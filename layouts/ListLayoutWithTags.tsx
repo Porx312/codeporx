@@ -248,7 +248,7 @@ export default function ListLayoutWithTags({
                 : 'Explora artículos, guías prácticas y aprendizajes sobre este tema.'
               : en
                 ? 'Customer acquisition, SaaS, pricing and web development. Read the original Spanish articles and try the calculators.'
-                : 'Cómo captar clientes, lanzar un SaaS y cobrar por lo que construyes. Casos de ENO y ProjectD, calculadoras y guías de desarrollo web.'}
+                : 'Cómo captar clientes, lanzar un SaaS y cobrar por lo que construyes. Ejemplos ficticios, calculadoras y guías de desarrollo web.'}
           </p>
           {en && (
             <p className="mt-3 text-sm text-[#555]">

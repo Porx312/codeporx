@@ -3,48 +3,46 @@ title: 'Antes de programar tu SaaS, intenta venderlo con una hoja de cálculo'
 date: '2026-12-31T00:23:00Z'
 tags: ['SaaS', 'Producto', 'Desarrollo web']
 draft: false
-summary: 'Una empresa de alquiler pierde reservas porque dos personas prometen la misma máquina. ¿Qué tendría que demostrar un prototipo para merecer meses de desarrollo?'
+summary: 'Dos entrenadores prometen la última plaza de una clase de yoga. Así probaría una idea de software de reservas antes de dedicar meses a desarrollarla.'
 authors: ['default']
 ---
 
-Son las ocho de la mañana. Un comercial confirma una excavadora por WhatsApp. A las ocho y diez, otro compañero la reserva por teléfono para las mismas fechas. Los dos tenían delante un calendario que parecía correcto.
+Son las ocho de la mañana y queda una plaza para yoga a las seis. Una profesora se la ofrece a una alumna por WhatsApp. Diez minutos después, su compañero acepta una reserva en recepción. Los dos consultaron el calendario y vieron una plaza libre.
 
-De aquí podría salir un SaaS, una aplicación que varias empresas usan y pagan periódicamente. También podría bastar con compartir mejor el calendario. Prefiero descubrir cuál de las dos cosas necesita el cliente antes de diseñar el panel de administración.
+El estudio es ficticio, pero la pregunta vale para cualquier idea de SaaS. ¿Por qué pagaría este negocio una suscripción cada mes si ya tiene un calendario?
 
 ## Pide que te enseñen la última reserva
 
-En una primera reunión pediría permiso para reconstruir una operación reciente con datos ficticios. El comercial recibe la consulta, comprueba el equipo, negocia la fecha y confirma el alquiler. Me interesa saber en qué momento sus compañeros dejan de ofrecer esa máquina.
+En la primera reunión reconstruiría una inscripción con nombres inventados. Me interesa saber en qué momento la plaza deja de estar disponible para el resto del equipo. Haría tres preguntas.
 
-Haría tres preguntas.
+- ¿Cuándo fue la última vez que dos personas se presentaron para la misma plaza? ¿Cómo lo resolvisteis?
+- ¿Cuánto tiempo guardáis una plaza mientras alguien decide si puede venir?
+- Cuando una alumna cancela, ¿quién avisa a la siguiente persona de la lista?
 
-- ¿Cuándo fue la última vez que dos reservas se solaparon y cómo lo resolvisteis?
-- ¿Quién puede bloquear un equipo mientras el cliente decide?
-- Si hoy se retrasa una devolución, ¿quién avisa al siguiente cliente?
+Quizá la profesora considera que su mensaje bloquea la plaza hasta el mediodía. En recepción solo cuentan las inscripciones confirmadas. Programar esas dos reglas incompatibles llevaría la misma confusión a una aplicación nueva.
 
-La segunda pregunta es la que más me interesa. Para ventas, una oferta enviada puede contar como reserva. Para operaciones, quizá solo cuente cuando llega el anticipo. Si cada equipo usa una definición distinta, un calendario más bonito conservará el problema.
+## Una prueba que el estudio pueda comprar
 
-## Propón una prueba que alguien pueda comprar
+Esta sería mi propuesta para un piloto de dos semanas.
 
-Esta sería mi oferta para una prueba piloto de dos semanas:
+> Organizamos las reservas del grupo de tarde en una hoja compartida. Cada plaza provisional tendrá un responsable y una hora de vencimiento. Al terminar revisaremos cuántas plazas se liberaron a tiempo para avisar a otra persona.
 
-> Organizamos las reservas de una categoría de maquinaria en un calendario compartido. Cada bloqueo tendrá un responsable y una hora de vencimiento. Al terminar revisaremos cuántos conflictos detectamos y cuánto tardáis en confirmar disponibilidad.
+Acordaría el precio de la prueba y quién toma la decisión de continuar. Crearía una fila por plaza con la fecha de la clase, un identificador de reserva, el estado, el responsable y la hora límite. Para medir si el cambio ayuda, contaría también las plazas que siguen vacías al empezar la clase aunque hubiera gente en espera.
 
-Acordaría el precio de esa prueba y quién toma la decisión de continuar. Si el cliente acepta, montaría una hoja con el identificador de cada máquina, inicio, fin, estado, responsable y vencimiento. Una persona se encargaría de confirmar los cambios durante el piloto.
-
-La hoja tiene un límite importante. Dos personas aún podrían editarla a la vez. Por eso sirve para ensayar el proceso con supervisión, mientras el sistema habitual sigue siendo la referencia para comprometer una entrega.
+La hoja tiene un límite importante. Dos personas aún podrían editarla a la vez. Durante la prueba dejaría que una sola persona confirmase las altas en el calendario habitual. Así se puede ensayar la regla sin arriesgar la reserva de nadie.
 
 ## Lo que sí merece código propio
 
-Supongamos que dos comerciales consultan la disponibilidad a la vez. Ambos ven la misma máquina libre y pulsan «Confirmar». Esta es la prueba que pediría al desarrollador antes de aceptar la primera versión:
+Ahora imagina que el estudio quiere aceptar reservas directamente desde el móvil. Esta es la prueba que pediría al desarrollador antes de aceptar la primera versión.
 
-1. Abrir la misma máquina con dos cuentas distintas.
-2. Intentar confirmar dos alquileres que se solapan.
-3. Comprobar que solo uno queda confirmado y que el otro comercial recibe una alternativa clara.
-4. Cancelar la reserva y comprobar que el equipo vuelve a estar disponible.
+1. Abrir la clase con dos cuentas distintas cuando solo quede una plaza.
+2. Intentar reservarla al mismo tiempo desde los dos teléfonos.
+3. Comprobar que solo una persona recibe la confirmación y que la otra puede entrar en la lista de espera.
+4. Cancelar la reserva y comprobar que la plaza se ofrece a quien corresponde.
 
 La comprobación definitiva tiene que ocurrir al guardar la reserva en el servidor, dentro de una operación que impida que entren las dos. Una alerta en pantalla puede quedarse desactualizada mientras alguien decide.
 
-Si una segunda empresa va a utilizar el producto, añadiría otra prueba imprescindible. Una cuenta de esa empresa debe poder gestionar su propio inventario sin acceder a las reservas de la primera.
+Si un segundo estudio va a utilizar el producto, añadiría otra prueba imprescindible. Una cuenta de ese estudio debe poder gestionar sus clases sin acceder a las reservas del primero.
 
 ## ¿Cuándo seguiría invirtiendo?
 

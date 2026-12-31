@@ -7,8 +7,8 @@ export function enoMetadata(en: boolean) {
     ? 'Industrial lead generation · ENO (Energía Nuevo Oriente)'
     : 'Captación industrial · ENO (Energía Nuevo Oriente)'
   const description = en
-    ? 'How ENO used a landing page with Meta Pixel and generated over 100 messages in individual Meta Ads campaigns.'
-    : 'Landing con el píxel de Meta para ENO y campañas destacadas de Meta Ads con más de 100 mensajes y un coste de 0,20 a 0,30 USD por lead.'
+    ? 'A service landing page for Energía Nuevo Oriente with a direct path to request a quote.'
+    : 'Una landing para Energía Nuevo Oriente que facilita encontrar un servicio y pedir una cotización.'
   return {
     title,
     description,
@@ -34,53 +34,31 @@ export default function Eno({ en = false }: { en?: boolean }) {
         </h1>
         <p className="max-w-2xl text-xl leading-relaxed text-neutral-600">
           {t(
-            'Desarrollé una landing para Energía Nuevo Oriente, S.A. (ENO) y gestioné campañas en Meta Ads para captar solicitudes de cotización de maquinaria, suministros y servicios industriales.',
-            'I built a landing page for Energía Nuevo Oriente, S.A. (ENO) and managed Meta Ads campaigns to attract quote requests for machinery, supplies and industrial services.'
+            'Diseñé una página para Energía Nuevo Oriente, S.A. (ENO) con una pregunta en mente. ¿Cómo puede un visitante encontrar el servicio que necesita y pedir una cotización desde el móvil?',
+            'I designed a landing page for Energía Nuevo Oriente, S.A. (ENO) around one question. How can visitors find the service they need and request a quote on their phone?'
           )}
         </p>
-        <div className="my-12 rounded-3xl bg-[#eeeee9] p-6 sm:p-10">
-          <h2 className="font-semibold">
-            {t('Resultados de captación', 'Campaign results')} · Meta Ads
-          </h2>
-          <dl className="mt-8 grid gap-6 md:grid-cols-3">
-            {[
-              [
-                t('+1.100 USD', '$1,100+'),
-                t('Inversión total en Meta Ads', 'Total Meta Ads spend'),
-              ],
-              ['100+', t('Mensajes por campaña destacada', 'Messages per featured campaign')],
-              [
-                t('0,20–0,30 USD', '$0.20–$0.30'),
-                t('Coste por lead en campañas destacadas', 'Cost per lead in selected campaigns'),
-              ],
-            ].map(([v, k]) => (
-              <div key={k} className="flex flex-col-reverse gap-2">
-                <dt className="text-sm">{k}</dt>
-                <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <div className="mt-12" />
         {[
           [
-            t('La landing', 'The landing page'),
+            t('Dos formas de empezar', 'Two ways to start'),
             t(
-              'Organicé la oferta de ENO en torno a las necesidades del comprador, desde el alquiler y la venta de equipos hasta los suministros industriales y los servicios técnicos. Así, una empresa puede identificar qué pedir antes de ponerse en contacto.',
-              'I organised ENO’s offer around buyer needs, from equipment rental and sales to industrial supplies and technical services. Buyers can identify what to ask for before contacting the company.'
+              'La primera pantalla ofrece dos opciones. Quien ya sabe qué necesita puede pedir una cotización directamente. Quien quiere conocer la empresa puede consultar cómo trabaja antes de escribir.',
+              'The first screen offers two choices. Visitors who know what they need can request a quote immediately. Others can explore how the company works before reaching out.'
             ),
           ],
           [
-            t('El píxel de Meta', 'Meta Pixel'),
+            t('Servicios fáciles de comparar', 'Browsing services'),
             t(
-              'Integré el píxel de Meta en la landing para medir la actividad de los visitantes que llegan desde los anuncios. En la página, cada línea de servicio ofrece una vía directa para pedir información o una cotización.',
-              'I integrated Meta Pixel into the landing page to measure visits from ads. Each service category gives visitors a direct way to ask for information or request a quote.'
+              'Organicé los servicios en tarjetas con una imagen, un título y una descripción breve. Cada tarjeta permite consultar más información sobre esa categoría sin tener que recorrer toda la página.',
+              'I organised services into cards with a picture, a heading and a short description. Each card links to more information about that category without requiring visitors to scroll through the entire page.'
             ),
           ],
           [
-            t('Las campañas', 'The campaigns'),
+            t('Del interés a la consulta', 'From browsing to enquiry'),
             t(
-              'La inversión acumulada en Meta Ads superó los 1.100 USD. Algunas campañas generaron más de 100 mensajes y registraron costes de entre 0,20 y 0,30 USD por lead. Ese rango corresponde a las campañas destacadas. Una misma persona puede enviar varios mensajes.',
-              'Total Meta Ads spend exceeded $1,100. Some campaigns generated over 100 messages and recorded costs of $0.20 to $0.30 per lead. That range applies to the featured campaigns. One person can send multiple messages.'
+              'Junto a cada servicio situé una opción para solicitar información. Así, cuando una persona encuentra lo que busca puede iniciar la consulta desde esa misma sección.',
+              'Each service has its own enquiry option. Once visitors find what they need, they can start a conversation right there.'
             ),
           ],
         ].map(([h, p]) => (

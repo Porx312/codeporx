@@ -8,7 +8,7 @@ const POSTS_PER_PAGE = 5
 export const metadata = genPageMetadata({
   title: 'Blog',
   description:
-    'Guías de Meta Ads, embudos de venta, SaaS, monetización, IA y desarrollo web con ejemplos de ENO y ProjectD.',
+    'Guías de Meta Ads, embudos de venta, SaaS, monetización, IA y desarrollo web con ejemplos prácticos.',
   alternates: { canonical: '/blog', languages: { es: '/blog', en: '/en/blog' } },
 })
 
