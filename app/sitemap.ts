@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['', 'en'],
     ['blog', 'en/blog'],
     ['proyectos/projectd', 'en/projects/projectd'],
+    ['proyectos/eno', 'en/projects/eno'],
   ]
   const routes = localizedPairs.flatMap(([es, en]) =>
     [es, en].map((route) => ({

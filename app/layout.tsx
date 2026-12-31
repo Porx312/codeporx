@@ -1,3 +1,4 @@
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import 'css/tailwind.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
@@ -22,7 +23,7 @@ const instrumentSerif = Instrument_Serif({
   variable: '--font-serif',
 })
 
-const defaultTitle = 'Porx — Freelancer de webs, campañas y producto'
+const defaultTitle = 'Desarrollador web freelance en Barcelona | José Blanco'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="google-adsense-account" content="ca-pub-8242522331176450"></meta>
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-white text-[#111110] antialiased selection:bg-[#111110] selection:text-white">
+        <VercelAnalytics />
         <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
         <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
           {children}

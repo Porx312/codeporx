@@ -4,7 +4,7 @@ const siteMetadata = {
   author: 'Porx',
   headerTitle: 'Porx',
   description:
-    'Freelancer autodidacta. Desarrollo landing pages, web apps y SaaS, gestiono Meta Ads y SEO, y construyo embudos, bots de Discord y servidores.',
+    'Diseño y desarrollo webs para empresas, aplicaciones SaaS y automatizaciones desde Barcelona. Consulta proyectos, precios orientativos y solicita presupuesto.',
   language: 'es',
   theme: 'light', // system, dark or light
   siteUrl: 'https://www.codeporx.com',

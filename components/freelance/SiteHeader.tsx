@@ -11,6 +11,8 @@ type Language = 'es' | 'en'
 
 function languagePath(pathname: string, language: Language) {
   const clean = pathname.replace(/\/$/, '') || '/'
+  if (clean === '/proyectos/eno' || clean === '/en/projects/eno')
+    return language === 'en' ? '/en/projects/eno' : '/proyectos/eno'
   if (language === 'en') {
     if (clean === '/proyectos/projectd' || clean === '/en/projects/projectd')
       return '/en/projects/projectd'
@@ -34,7 +36,7 @@ export default function SiteHeader({ lang = 'es' }: { lang?: Language }) {
   const nav = [
     { href: `${home}#servicios`, label: en ? 'Services' : 'Servicios' },
     { href: `${home}#trabajo`, label: en ? 'Work' : 'Proyectos' },
-    { href: `${home}#stack`, label: en ? 'Stack' : 'Tecnología' },
+    { href: `${home}#sobre-mi`, label: en ? 'About' : 'Sobre mí' },
     { href: blog, label: en ? 'Writing' : 'Blog' },
   ]
 
