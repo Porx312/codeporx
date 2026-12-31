@@ -1,0 +1,55 @@
+---
+title: 'Antes de programar tu SaaS, intenta venderlo con una hoja de cálculo'
+date: '2026-12-31T00:23:00Z'
+tags: ['SaaS', 'Producto', 'Desarrollo web']
+draft: false
+summary: 'Una empresa de alquiler pierde reservas porque dos personas prometen la misma máquina. ¿Qué tendría que demostrar un prototipo para merecer meses de desarrollo?'
+authors: ['default']
+---
+
+Son las ocho de la mañana. Un comercial confirma una excavadora por WhatsApp. A las ocho y diez, otro compañero la reserva por teléfono para las mismas fechas. Los dos tenían delante un calendario que parecía correcto.
+
+De aquí podría salir un SaaS, una aplicación que varias empresas usan y pagan periódicamente. También podría bastar con compartir mejor el calendario. Prefiero descubrir cuál de las dos cosas necesita el cliente antes de diseñar el panel de administración.
+
+## Pide que te enseñen la última reserva
+
+En una primera reunión pediría permiso para reconstruir una operación reciente con datos ficticios. El comercial recibe la consulta, comprueba el equipo, negocia la fecha y confirma el alquiler. Me interesa saber en qué momento sus compañeros dejan de ofrecer esa máquina.
+
+Haría tres preguntas.
+
+- ¿Cuándo fue la última vez que dos reservas se solaparon y cómo lo resolvisteis?
+- ¿Quién puede bloquear un equipo mientras el cliente decide?
+- Si hoy se retrasa una devolución, ¿quién avisa al siguiente cliente?
+
+La segunda pregunta es la que más me interesa. Para ventas, una oferta enviada puede contar como reserva. Para operaciones, quizá solo cuente cuando llega el anticipo. Si cada equipo usa una definición distinta, un calendario más bonito conservará el problema.
+
+## Propón una prueba que alguien pueda comprar
+
+Esta sería mi oferta para una prueba piloto de dos semanas:
+
+> Organizamos las reservas de una categoría de maquinaria en un calendario compartido. Cada bloqueo tendrá un responsable y una hora de vencimiento. Al terminar revisaremos cuántos conflictos detectamos y cuánto tardáis en confirmar disponibilidad.
+
+Acordaría el precio de esa prueba y quién toma la decisión de continuar. Si el cliente acepta, montaría una hoja con el identificador de cada máquina, inicio, fin, estado, responsable y vencimiento. Una persona se encargaría de confirmar los cambios durante el piloto.
+
+La hoja tiene un límite importante. Dos personas aún podrían editarla a la vez. Por eso sirve para ensayar el proceso con supervisión, mientras el sistema habitual sigue siendo la referencia para comprometer una entrega.
+
+## Lo que sí merece código propio
+
+Supongamos que dos comerciales consultan la disponibilidad a la vez. Ambos ven la misma máquina libre y pulsan «Confirmar». Esta es la prueba que pediría al desarrollador antes de aceptar la primera versión:
+
+1. Abrir la misma máquina con dos cuentas distintas.
+2. Intentar confirmar dos alquileres que se solapan.
+3. Comprobar que solo uno queda confirmado y que el otro comercial recibe una alternativa clara.
+4. Cancelar la reserva y comprobar que el equipo vuelve a estar disponible.
+
+La comprobación definitiva tiene que ocurrir al guardar la reserva en el servidor, dentro de una operación que impida que entren las dos. Una alerta en pantalla puede quedarse desactualizada mientras alguien decide.
+
+Si una segunda empresa va a utilizar el producto, añadiría otra prueba imprescindible. Una cuenta de esa empresa debe poder gestionar su propio inventario sin acceder a las reservas de la primera.
+
+## ¿Cuándo seguiría invirtiendo?
+
+Al terminar el piloto preguntaría al encargado qué echaría de menos si mañana retiramos la hoja. Si responde «el aviso de bloqueos vencidos», ya tengo una prioridad. Si prefieren quedarse con la hoja y pueden mantenerla solos, ofrecería cerrar el proyecto ahí.
+
+La señal que más me interesa es que otra empresa acepte pagar por resolver el mismo problema con pocas adaptaciones. Ahí empieza a tener sentido invertir en un producto compartido.
+
+Si tienes una idea de SaaS, [descríbeme la tarea que hoy resuelves a mano](/#saas). Con un ejemplo de principio a fin podemos acotar la primera versión.

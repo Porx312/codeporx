@@ -1,3 +1,4 @@
+import CostCalculator from './blog/CostCalculator'
 import TOCInline from 'pliny/ui/TOCInline'
 import Pre from 'pliny/ui/Pre'
 import BlogNewsletterForm from 'pliny/ui/BlogNewsletterForm'
@@ -7,6 +8,7 @@ import CustomLink from './Link'
 import TableWrapper from './TableWrapper'
 
 export const components: MDXComponents = {
+  CostCalculator,
   Image,
   TOCInline,
   a: CustomLink,

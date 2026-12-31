@@ -247,8 +247,8 @@ export default function ListLayoutWithTags({
                 ? 'Explore notes and practical guides on this topic.'
                 : 'Explora artículos, guías prácticas y aprendizajes sobre este tema.'
               : en
-                ? 'Notes from building real products. Web development, infrastructure, design and lessons learned along the way.'
-                : 'Notas de la construcción de productos reales. Desarrollo web, infraestructura, diseño y lo que voy aprendiendo por el camino.'}
+                ? 'Customer acquisition, SaaS, pricing and web development. Read the original Spanish articles and try the calculators.'
+                : 'Cómo captar clientes, lanzar un SaaS y cobrar por lo que construyes. Casos de ENO y ProjectD, calculadoras y guías de desarrollo web.'}
           </p>
           {en && (
             <p className="mt-3 text-sm text-[#555]">

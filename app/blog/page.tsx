@@ -8,7 +8,7 @@ const POSTS_PER_PAGE = 5
 export const metadata = genPageMetadata({
   title: 'Blog',
   description:
-    'Artículos y guías de CodePorx sobre desarrollo web, producto digital e infraestructura.',
+    'Guías de Meta Ads, embudos de venta, SaaS, monetización, IA y desarrollo web con ejemplos de ENO y ProjectD.',
   alternates: { canonical: '/blog', languages: { es: '/blog', en: '/en/blog' } },
 })
 

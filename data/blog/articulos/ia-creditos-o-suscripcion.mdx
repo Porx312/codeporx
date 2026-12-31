@@ -1,0 +1,53 @@
+---
+title: 'Una imagen de IA cuesta 0,40 €. ¿Por qué entregarla me cuesta 0,72 €?'
+date: '2026-12-31T00:21:00Z'
+tags: ['IA', 'Monetización', 'SaaS']
+draft: false
+summary: 'Créditos, suscripción o pago por resultado. Haz las cuentas con un editor de diseños para coches y una calculadora que incluye los reintentos.'
+authors: ['default']
+---
+
+Un piloto pide un diseño blanco y rojo para su coche. La primera imagen queda bien de frente, pero la franja se corta al llegar a la puerta. En la segunda, el dorsal aparece al revés. La tercera encaja y el piloto la descarga.
+
+El piloto se lleva un diseño. El proveedor de IA podría cobrarte tres generaciones.
+
+Si estás construyendo un editor de decoraciones para coches, o *liveries*, esa diferencia condiciona el precio y hasta el texto que aparece en el botón de generar.
+
+## Cuánto cuesta un resultado que alguien puede usar
+
+Voy a inventar una tarifa de **0,40 € por intento facturado** para hacer las cuentas. Sustitúyela por el precio que figure en tu factura. En este ejemplo, cada intento produce como máximo un diseño.
+
+Durante un mes entregas 100 diseños. Para conseguirlos consumes 180 intentos facturados, incluidos los que terminan en propuestas descartadas. En total pagas 72 €. Al repartir ese gasto entre las 100 entregas, cada una te cuesta **0,72 €** de generación.
+
+<CostCalculator mode="ai" />
+
+Cambia los intentos a 300 y deja las entregas en 100. El coste sube a 1,20 € por diseño. Si estabas cobrando un euro por descarga, ya puedes identificar el problema antes de añadir almacenamiento, comisiones de cobro y soporte.
+
+## Dos clics que merecen un trato distinto
+
+**«No se ha podido generar tu diseño».** El usuario ha esperado y no ha recibido nada. En mi editor liberaría el crédito reservado. Si el proveedor factura ese intento fallido, lo anotaría como coste del servicio.
+
+**«Me gusta, pero quiero verlo en azul».** El usuario ya recibió una propuesta válida y pide otra. Si cambiar el color necesita una generación nueva, mostraría el coste antes de confirmar. Si se puede cambiar el color de una capa desde el navegador, dejaría que lo hiciera al instante.
+
+Esta última decisión puede ahorrar más que negociar una pequeña rebaja con el proveedor. En un editor, mover un dorsal, ampliar un logotipo o ajustar la opacidad son buenos candidatos para herramientas manuales. Mandar otra vez el coche entero al modelo también puede alterar partes que el piloto quería conservar.
+
+## Cómo evitar que un reintento cobre dos veces
+
+Piensa en una conexión móvil que se corta justo después de pulsar «Generar». El usuario vuelve a abrir la aplicación y pulsa el botón otra vez. Antes de encargar otro trabajo, la aplicación debería poder recuperar el anterior.
+
+Diseñaría el proceso así:
+
+1. Crear una solicitud con un identificador único y reservar el crédito en la misma operación.
+2. Guardar la referencia del trabajo que devuelve el proveedor.
+3. Si se interrumpe la conexión, consultar el estado de ese trabajo. Mientras siga pendiente, mostrarlo en el historial.
+4. Al recibir el resultado, guardar el archivo y confirmar el cargo una sola vez. Si el fallo es definitivo, devolver la reserva.
+
+Una prueba útil consiste en enviar dos veces la misma confirmación de éxito. Al final debería aparecer una sola descarga en el historial y un solo cargo en el saldo.
+
+## Qué vendería al principio
+
+Para alguien que diseña un coche de vez en cuando, probaría un paquete pequeño de créditos. Para un equipo que prepara varias decoraciones al mes, probaría una suscripción con créditos incluidos y recargas opcionales.
+
+En ambos casos dejaría visible **qué consume un crédito**. Con una regla como «una propuesta generada cuesta un crédito y puedes editarla y descargarla cuantas veces quieras», el piloto sabe cuánto arriesga antes de hacer clic.
+
+Si estás valorando una función de IA para tu aplicación, [cuéntame qué recibe el usuario al final del proceso](/#saas). Esa es la unidad que usaría para empezar a calcular el coste.
