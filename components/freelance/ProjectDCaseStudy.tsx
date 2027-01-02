@@ -128,7 +128,7 @@ export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {})
     },
     {
       title: t('La infraestructura y el hosting', 'Infrastructure and hosting'),
-      tools: ['AssettoHosting', 'S3', 'Dokploy'],
+      tools: ['AssettoServer', 'S3', 'Dokploy'],
       text: t(
         'La web también se comunica directamente con el backend para levantar servidores y configurar sesiones. Los mods y archivos que suben los usuarios se guardan en almacenamiento compatible con S3 para su distribución a los VPS. Opero los servicios principales de la plataforma en mi propia infraestructura con Dokploy.',
         'The website also talks directly to the backend to provision servers and configure sessions. User-uploaded mods and files are stored in S3-compatible object storage for distribution to the VPS fleet. I operate the platform’s core services on my own infrastructure with Dokploy.'
@@ -227,7 +227,7 @@ export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {})
     {
       icon: HardDrive,
       title: t('Infraestructura', 'Infrastructure'),
-      items: ['VPS', 'Dokploy', 'AssettoHosting', 'S3'],
+      items: ['VPS', 'Dokploy', 'AssettoServer', 'S3'],
     },
   ]
 
@@ -615,8 +615,8 @@ export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {})
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-[#555]">
                       {t(
-                        'Despliegue de servicios principales en mi propia infraestructura; servidores de juego con AssettoHosting.',
-                        'Deployment of core services on my own infrastructure; game servers use AssettoHosting.'
+                        'Despliegue de servicios principales en mi propia infraestructura; servidores de juego con AssettoServer.',
+                        'Deployment of core services on my own infrastructure; game servers use AssettoServer.'
                       )}
                     </p>
                   </div>

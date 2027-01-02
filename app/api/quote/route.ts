@@ -46,11 +46,13 @@ export async function POST(req: Request) {
     EMAIL_HOST: host,
     EMAIL_PORT,
     EMAIL_USER: user,
-    EMAIL_PASS: pass,
+    EMAIL_PASS,
     EMAIL_FROM: from,
     EMAIL_TO: to,
     EMAIL_SECURE,
   } = process.env
+  // Google displays app passwords in groups separated by spaces.
+  const pass = host === 'smtp.gmail.com' ? EMAIL_PASS?.replace(/\s/g, '') : EMAIL_PASS
   if (!host || !user || !pass || !from || !to) return reply(503)
   const port = Number(EMAIL_PORT || 587)
   try {
@@ -73,8 +75,16 @@ export async function POST(req: Request) {
         '\n'
       ),
     })
-    return reply(result.accepted.length ? 200 : 502)
-  } catch {
+    if (result.accepted.length) return reply(200)
+    console.error('quote SMTP: no recipient accepted')
+    return reply(502)
+  } catch (error) {
+    // SMTP responses and error messages can include addresses and message content.
+    const smtp = error as { code?: string; responseCode?: number }
+    console.error('quote SMTP failure', {
+      code: smtp?.code,
+      responseCode: smtp?.responseCode,
+    })
     return reply(502)
   }
 }

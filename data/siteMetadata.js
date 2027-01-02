@@ -12,7 +12,7 @@ const siteMetadata = {
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.jpg`,
   mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'gregoriowhite333@gmail.com',
+  email: 'jose@codeporx.com',
   github: 'https://github.com/Porx312',
   x: 'https://twitter.com/x',
   // twitter: 'https://twitter.com/Twitter',
