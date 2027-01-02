@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date().toISOString().split('T')[0]
   const localizedPairs = [
     ...legalRoutes.map(({ es, en }) => [es.slice(1), en.slice(1)]),
-    ['', 'en'],
+    ['es', ''],
     ['blog', 'en/blog'],
     ['proyectos/projectd', 'en/projects/projectd'],
     ['proyectos/eno', 'en/projects/eno'],

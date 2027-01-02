@@ -11,7 +11,7 @@ export default function BlogShell({
   lang?: 'es' | 'en'
 }) {
   const en = lang === 'en'
-  const home = en ? '/en' : '/'
+  const home = en ? '/' : '/es'
   return (
     <div
       lang={lang}

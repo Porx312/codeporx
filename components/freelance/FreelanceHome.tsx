@@ -114,7 +114,7 @@ const groupNames: Record<string, string> = {
 export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const en = lang === 'en'
   const t = (es: string, english: string) => (en ? english : es)
-  const home = en ? '/en' : '/'
+  const home = en ? '/' : '/es'
   const steps = en ? stepsEn : stepsEs
   return (
     <div

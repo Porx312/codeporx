@@ -39,7 +39,7 @@ function clearGoogle() {
 
 export default function PrivacyControls({ googleId }: { googleId: string }) {
   const path = usePathname() || '/'
-  const en = path === '/en' || path.startsWith('/en/')
+  const en = path === '/' || path === '/en' || path.startsWith('/en/')
   const t = (a: string, b: string) => (en ? b : a)
   const [choice, setChoice] = useState<boolean | null>(null)
   const [open, setOpen] = useState(false)

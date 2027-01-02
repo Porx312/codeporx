@@ -18,7 +18,7 @@ export function enoMetadata(en: boolean) {
 }
 export default function Eno({ en = false }: { en?: boolean }) {
   const t = (a: string, b: string) => (en ? b : a)
-  const home = en ? '/en' : '/'
+  const home = en ? '/' : '/es'
   return (
     <div className="min-h-screen bg-white font-sans text-[#111110]">
       <SiteHeader lang={en ? 'en' : 'es'} />

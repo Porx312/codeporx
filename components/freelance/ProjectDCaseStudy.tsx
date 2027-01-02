@@ -81,7 +81,7 @@ function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?:
 
 export default function ProjectDCaseStudy({ lang = 'es' }: { lang?: Lang } = {}) {
   const t = (es: string, en: string) => (lang === 'en' ? en : es)
-  const home = lang === 'en' ? '/en' : '/'
+  const home = lang === 'en' ? '/' : '/es'
   const sections = [
     { id: 'historia', number: '01', label: t('Historia y objetivo', 'Story and purpose') },
     { id: 'construccion', number: '02', label: t('Cómo lo construí', 'How I built it') },

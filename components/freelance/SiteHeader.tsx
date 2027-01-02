@@ -21,20 +21,20 @@ function languagePath(pathname: string, language: Language) {
       return '/en/projects/projectd'
     if (clean.startsWith('/blog') || clean.startsWith('/tags') || clean === '/en/blog')
       return '/en/blog'
-    return '/en'
+    return '/'
   }
   if (clean === '/en/projects/projectd' || clean === '/proyectos/projectd')
     return '/proyectos/projectd'
   if (clean === '/en/blog') return '/blog'
   if (clean.startsWith('/blog') || clean.startsWith('/tags')) return clean
-  return '/'
+  return '/es'
 }
 
 export default function SiteHeader({ lang = 'es' }: { lang?: Language }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname() || '/'
   const en = lang === 'en'
-  const home = en ? '/en' : '/'
+  const home = en ? '/' : '/es'
   const blog = en ? '/en/blog' : '/blog'
   const nav = [
     { href: `${home}#servicios`, label: en ? 'Services' : 'Servicios' },
@@ -85,7 +85,7 @@ export default function SiteHeader({ lang = 'es' }: { lang?: Language }) {
             aria-label={en ? 'Language' : 'Idioma'}
             className="flex shrink-0 items-center rounded-full border border-black/10 p-0.5 text-[11px] font-semibold"
           >
-            {(['es', 'en'] as const).map((language) => (
+            {(['en', 'es'] as const).map((language) => (
               <Link
                 key={language}
                 href={languagePath(pathname, language)}

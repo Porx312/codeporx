@@ -153,7 +153,7 @@ export default function LegalPage({ index, en }: { index: number; en: boolean })
     <div lang={en ? 'en' : 'es'} className="bg-white font-sans text-[#111110]">
       <SiteHeader lang={en ? 'en' : 'es'} />
       <main className="mx-auto max-w-4xl px-5 py-12 sm:px-10 lg:py-20">
-        <Link href={en ? '/en' : '/'} className="text-sm underline underline-offset-4">
+        <Link href={en ? '/' : '/es'} className="text-sm underline underline-offset-4">
           ← {t('Inicio', 'Home')}
         </Link>
         <p className="mb-4 mt-12 text-xs uppercase tracking-widest text-neutral-600">
