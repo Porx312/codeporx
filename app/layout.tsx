@@ -111,7 +111,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="google-adsense-account" content="ca-pub-8242522331176450"></meta>
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-white text-[#111110] antialiased selection:bg-[#111110] selection:text-white">
-        <PrivacyControls googleId={siteMetadata.analytics?.googleAnalytics?.googleAnalyticsId ?? ''}>
+        <PrivacyControls
+          googleId={siteMetadata.analytics?.googleAnalytics?.googleAnalyticsId ?? ''}
+        >
           <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
             {children}
           </SearchProvider>
