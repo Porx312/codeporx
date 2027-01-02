@@ -94,6 +94,7 @@ export const logoGroups: {
     tools: [
       { name: 'TypeScript', src: '/icons/stack/typescript.svg', hex: '3178C6' },
       { name: 'JavaScript', src: '/icons/stack/javascript.svg', hex: 'F7DF1E' },
+      { name: 'React', src: '/icons/react.svg', hex: '58C4DC' },
       { name: 'Next.js', src: '/icons/stack/nextdotjs.svg', hex: '000000' },
       { name: 'Node.js', src: '/icons/stack/nodedotjs.svg', hex: '5FA04E' },
       { name: 'Tailwind', src: '/icons/stack/tailwindcss.svg', hex: '06B6D4' },
@@ -123,21 +124,17 @@ export const logoGroups: {
   {
     id: 'herramientas',
     title: 'Herramientas',
-    tools: [{ name: 'Figma', src: '/icons/stack/figma.svg', hex: 'F24E1E' }],
-  },
-  {
-    id: 'ia',
-    title: 'IA',
     tools: [
+      { name: 'Figma', src: '/icons/stack/figma.svg', hex: 'F24E1E' },
       { name: 'Grok Bot', label: 'Grok Bot, xAI', monogram: 'xAI', hex: '161513' },
       {
         name: 'Grok Build',
-        label: 'Grok Build, Cursor IDE',
-        caption: 'Cursor IDE',
-        src: '/icons/stack/cursor.svg',
+        label: 'Grok Build, xAI',
+        monogram: 'xAI',
         hex: '000000',
       },
       { name: 'ChatGPT', label: 'ChatGPT, OpenAI', monogram: 'GPT', hex: '10A37F' },
+      { name: 'Codex', label: 'Codex, OpenAI', monogram: 'Cx', hex: '161513' },
       { name: 'Gemini', src: '/icons/stack/googlegemini.svg', hex: '8E75B2' },
       { name: 'Claude', label: 'Claude, Anthropic', src: '/icons/stack/claude.svg', hex: 'D97757' },
     ],

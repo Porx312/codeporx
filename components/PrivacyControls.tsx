@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -37,13 +37,20 @@ function clearGoogle() {
   }
 }
 
-export default function PrivacyControls({ googleId }: { googleId: string }) {
+export default function PrivacyControls({
+  googleId,
+  children,
+}: {
+  googleId: string
+  children: ReactNode
+}) {
   const path = usePathname() || '/'
   const en = path === '/' || path === '/en' || path.startsWith('/en/')
   const t = (a: string, b: string) => (en ? b : a)
   const [choice, setChoice] = useState<boolean | null>(null)
   const [open, setOpen] = useState(false)
   const [blocked, setBlocked] = useState(false)
+  const [settings, setSettings] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -81,7 +88,7 @@ export default function PrivacyControls({ googleId }: { googleId: string }) {
       if (!value) setOpen(false)
       return
     }
-    if (choice !== null) button.current?.focus({ preventScroll: true })
+    if (settings) button.current?.focus({ preventScroll: true })
     if (choice === true && !value) {
       Object.assign(window, { ['ga-disable-' + googleId]: true })
       clearGoogle()
@@ -90,9 +97,62 @@ export default function PrivacyControls({ googleId }: { googleId: string }) {
     }
     setChoice(value)
     setOpen(false)
+    setSettings(false)
   }
   const action =
-    'flex-1 rounded-full bg-[#161615] px-4 py-3 text-sm font-semibold text-white hover:bg-neutral-700 focus-visible:outline-offset-4'
+    'flex-1 whitespace-nowrap rounded-full border border-black/25 bg-white px-4 py-2 text-sm font-semibold text-[#111110] transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:flex-none'
+  const consentPanel = (
+    <aside
+      ref={panel}
+      tabIndex={-1}
+      aria-labelledby="cookie-title"
+      className="border-y border-black/10 bg-[#f7f7f5] text-[#111110]"
+    >
+      <div className="mx-auto flex max-w-[1376px] flex-col gap-3 px-5 py-3 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+        <div className="min-w-0 text-sm leading-relaxed text-neutral-700">
+          <h2 id="cookie-title" className="inline font-semibold text-[#111110]">
+            {t('Cookies y analítica.', 'Cookies and analytics.')}
+          </h2>{' '}
+          {t(
+            'Con tu permiso, usamos cookies de Google Analytics y estadísticas sin cookies de Vercel para medir visitas y consultas. Puedes rechazar y seguir navegando.',
+            'With your permission, we use Google Analytics cookies and cookieless Vercel statistics to measure visits and enquiries. You can reject and keep browsing.'
+          )}{' '}
+          <Link
+            href={en ? '/en/cookies' : '/cookies'}
+            className="whitespace-nowrap underline underline-offset-2"
+          >
+            {t('Ver política', 'Cookie policy')}
+          </Link>
+          {settings && choice !== null && (
+            <p className="mt-1">
+              {choice
+                ? t(
+                    'Analítica activada. Al retirarla se recargará la página.',
+                    'Analytics enabled. Withdrawing reloads this page.'
+                  )
+                : t('Analítica desactivada.', 'Analytics disabled.')}
+            </p>
+          )}
+          {blocked && (
+            <p role="status" className="mt-1">
+              {t(
+                'El navegador bloquea el almacenamiento. La analítica seguirá desactivada.',
+                'Storage is blocked. Analytics will stay off.'
+              )}
+            </p>
+          )}
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" className={action} onClick={() => save(false)}>
+            {t('Rechazar', 'Reject')}
+          </button>
+          <button type="button" className={action} onClick={() => save(true)}>
+            {t('Aceptar', 'Accept')}
+          </button>
+        </div>
+      </div>
+    </aside>
+  )
   return (
     <>
       {choice === true && (
@@ -108,6 +168,8 @@ export default function PrivacyControls({ googleId }: { googleId: string }) {
           <Analytics />
         </>
       )}
+      {open && !settings && consentPanel}
+      {children}
       <nav
         aria-label={t('Información legal', 'Legal information')}
         className="bg-[#111110] text-white"
@@ -120,10 +182,11 @@ export default function PrivacyControls({ googleId }: { googleId: string }) {
           ))}
           <button
             ref={button}
-            aria-expanded={open}
+            aria-expanded={open && settings}
             onClick={() => {
+              setSettings(true)
               setOpen(true)
-              requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }))
+              requestAnimationFrame(() => panel.current?.focus())
             }}
             className="underline underline-offset-4 sm:ml-auto"
           >
@@ -131,53 +194,7 @@ export default function PrivacyControls({ googleId }: { googleId: string }) {
           </button>
         </div>
       </nav>
-      {open && (
-        <aside
-          ref={panel}
-          tabIndex={-1}
-          aria-labelledby="cookie-title"
-          className="fixed bottom-3 left-3 right-3 z-[70] max-h-[75dvh] max-w-md overflow-auto rounded-3xl border border-black/15 bg-white p-5 text-[#111110] shadow-2xl sm:bottom-6 sm:left-6 sm:p-6"
-        >
-          <h2 id="cookie-title" className="text-xl font-semibold tracking-tight">
-            {t('Cookies y analítica', 'Cookies and analytics')}
-          </h2>
-          <p className="my-3 text-sm leading-relaxed text-neutral-700">
-            {t(
-              'Si aceptas, usamos cookies de Google Analytics y estadísticas sin cookies de Vercel para medir visitas y solicitudes de presupuesto. Puedes rechazar la analítica y seguir usando la web.',
-              'If you accept, we use Google Analytics cookies and cookieless Vercel statistics to measure visits and quote requests. You can reject analytics and still use the site.'
-            )}{' '}
-            <Link href={en ? '/en/cookies' : '/cookies'} className="underline underline-offset-2">
-              {t('Ver política', 'Cookie policy')}
-            </Link>
-          </p>
-          {choice !== null && (
-            <p className="mb-3 text-sm">
-              {choice
-                ? t(
-                    'Analítica activada. Al retirarla se recargará la página.',
-                    'Analytics enabled. Withdrawing reloads this page.'
-                  )
-                : t('Analítica desactivada.', 'Analytics disabled.')}
-            </p>
-          )}
-          {blocked && (
-            <p role="status">
-              {t(
-                'El navegador bloquea el almacenamiento. La analítica seguirá desactivada.',
-                'Storage is blocked. Analytics will stay off.'
-              )}
-            </p>
-          )}
-          <div className="flex gap-3">
-            <button className={action} onClick={() => save(false)}>
-              {t('Rechazar', 'Reject')}
-            </button>
-            <button className={action} onClick={() => save(true)}>
-              {t('Aceptar', 'Accept')}
-            </button>
-          </div>
-        </aside>
-      )}
+      {open && settings && consentPanel}
     </>
   )
 }

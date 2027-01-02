@@ -71,3 +71,9 @@ export const budgets = [
   '2.500 – 5.000 €',
   '> 5.000 €',
 ]
+
+// Prices are whole euros. Keep the existing euro suffix while localising grouping.
+export function formatPrice(price: number, lang: 'es' | 'en') {
+  const grouped = price.toLocaleString('en-US', { maximumFractionDigits: 0 })
+  return (lang === 'es' ? grouped.replace(/,/g, '.') : grouped) + '\u00a0€'
+}

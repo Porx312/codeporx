@@ -98,7 +98,9 @@ export default function Quote({ lang }: { lang: 'es' | 'en' }) {
         <select name="budget" className={field}>
           <option value="">{t('Por definir', 'Undecided')}</option>
           {budgets.map((b) => (
-            <option key={b}>{b}</option>
+            <option key={b} value={b}>
+              {lang === 'en' ? b.replace(/\./g, ',') : b}
+            </option>
           ))}
         </select>
       </label>

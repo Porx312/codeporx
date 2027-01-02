@@ -2,7 +2,7 @@ import Image from 'next/image'
 import ProjectDVideo from './ProjectDVideo'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Quote from './Quote'
-import { offers } from '@/data/offers'
+import { offers, formatPrice } from '@/data/offers'
 import Link from '@/components/Link'
 import siteMetadata from '@/data/siteMetadata'
 import ContactLinks from '@/components/freelance/ContactLinks'
@@ -26,6 +26,7 @@ const jsonLd = {
       sameAs: [githubUrl],
       knowsAbout: [
         'Desarrollo web',
+        'React',
         'Next.js',
         'TypeScript',
         'Meta Ads',
@@ -108,7 +109,6 @@ const groupNames: Record<string, string> = {
   lenguajes: 'Languages and frameworks',
   backend: 'Backend and infrastructure',
   herramientas: 'Tools',
-  ia: 'AI',
 }
 
 export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
@@ -137,6 +137,7 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                           jobTitle: 'Independent full-stack developer',
                           knowsAbout: [
                             'Web development',
+                            'React',
                             'Next.js',
                             'TypeScript',
                             'Meta Ads',
@@ -269,7 +270,7 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
                   <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-5">
                     <strong>
                       {t('Desde ', 'From ')}
-                      {offer.price} €
+                      {formatPrice(offer.price, lang)}
                     </strong>
                     <a
                       className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
@@ -345,34 +346,43 @@ export default function FreelanceHome({ lang = 'es' }: { lang?: 'es' | 'en' }) {
               </Link>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              {logoGroups
-                .filter((g) => g.id !== 'ia')
-                .map((group) => (
-                  <div key={group.id} className="rounded-[20px] border border-black/10 p-5">
-                    <h3 className="text-sm font-semibold tracking-tight">
-                      {en ? groupNames[group.id] : group.title}
-                    </h3>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {group.tools.map((tool) => (
-                        <span
-                          key={tool.name}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f3f3] px-2.5 py-1.5 text-[12px] font-medium text-[#333]"
-                        >
-                          {tool.src && (
-                            <Image
-                              src={tool.src}
-                              alt=""
-                              width={14}
-                              height={14}
-                              className="h-3.5 w-3.5 object-contain"
-                            />
-                          )}
-                          {tool.name}
-                        </span>
-                      ))}
-                    </div>
+              {logoGroups.map((group) => (
+                <div
+                  key={group.id}
+                  className={`rounded-[20px] border border-black/10 p-5 ${group.id === 'herramientas' ? 'sm:col-span-2' : ''}`}
+                >
+                  <h3 className="text-sm font-semibold tracking-tight">
+                    {en ? groupNames[group.id] : group.title}
+                  </h3>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {group.tools.map((tool) => (
+                      <span
+                        key={tool.name}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f3f3] px-2.5 py-1.5 text-[12px] font-medium text-[#333]"
+                      >
+                        {tool.monogram ? (
+                          <span
+                            aria-hidden="true"
+                            className="text-[10px] font-bold leading-none"
+                            style={{ color: `#${tool.hex}` }}
+                          >
+                            {tool.monogram}
+                          </span>
+                        ) : tool.src ? (
+                          <Image
+                            src={tool.src}
+                            alt=""
+                            width={14}
+                            height={14}
+                            className="h-3.5 w-3.5 object-contain"
+                          />
+                        ) : null}
+                        {tool.name}
+                      </span>
+                    ))}
                   </div>
-                ))}
+                </div>
+              ))}
             </div>
           </div>
         </section>
