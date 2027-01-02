@@ -2,7 +2,7 @@ export const githubUrl = 'https://github.com/Porx312'
 export const projectdUrl = 'https://projectd.space'
 export const contactEmail = 'jose@codeporx.com'
 
-// Discord username given by Porx. There is no public profile URL for a handle.
+export const discordUrl = 'https://discord.com/users/1033813082616631316'
 export const discordHandle = 'porxd_'
 
 export const services = [
