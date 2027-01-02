@@ -7,8 +7,8 @@ export function enoMetadata(en: boolean) {
     ? 'Industrial lead generation · ENO (Energía Nuevo Oriente)'
     : 'Captación industrial · ENO (Energía Nuevo Oriente)'
   const description = en
-    ? 'A service landing page for Energía Nuevo Oriente with a direct path to request a quote.'
-    : 'Una landing para Energía Nuevo Oriente que facilita encontrar un servicio y pedir una cotización.'
+    ? 'A landing page for Energía Nuevo Oriente’s Meta Ads campaigns, designed to turn ad clicks into quote requests.'
+    : 'Una landing para las campañas de Meta Ads de Energía Nuevo Oriente, diseñada para convertir clics en solicitudes de cotización.'
   return {
     title,
     description,
@@ -34,14 +34,14 @@ export default function Eno({ en = false }: { en?: boolean }) {
         </h1>
         <p className="max-w-2xl text-xl leading-relaxed text-neutral-600">
           {t(
-            'Diseñé una página para Energía Nuevo Oriente, S.A. (ENO) con una pregunta en mente. ¿Cómo puede un visitante encontrar el servicio que necesita y pedir una cotización desde el móvil?',
-            'I designed a landing page for Energía Nuevo Oriente, S.A. (ENO) around one question. How can visitors find the service they need and request a quote on their phone?'
+            'Diseñé la landing de Energía Nuevo Oriente, S.A. (ENO) como parte de su embudo de captación. Desde un anuncio en Facebook o Instagram, el visitante llega a una página donde puede encontrar el servicio que necesita y pedir una cotización desde el móvil.',
+            'I designed Energía Nuevo Oriente’s (ENO) landing page as part of its lead generation funnel. After clicking a Facebook or Instagram ad, visitors can find the service they need and request a quote from their phone.'
           )}
         </p>
         <div className="mt-12" />
         {[
           [
-            t('Dos formas de empezar', 'Two ways to start'),
+            t('Del anuncio a la landing', 'From ad to landing page'),
             t(
               'La primera pantalla ofrece dos opciones. Quien ya sabe qué necesita puede pedir una cotización directamente. Quien quiere conocer la empresa puede consultar cómo trabaja antes de escribir.',
               'The first screen offers two choices. Visitors who know what they need can request a quote immediately. Others can explore how the company works before reaching out.'
