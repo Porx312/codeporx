@@ -13,7 +13,11 @@ export default function ContactLinks({ lang = 'es' }: { lang?: 'es' | 'en' }) {
       <li className="flex flex-wrap items-center justify-between gap-3 py-4">
         <span className="text-xs uppercase tracking-[0.18em] text-white/55">Email</span>
         <a href={`mailto:${contactEmail}`} className={`${linkClass} break-all`}>
-          <Mail className="h-[1.125rem] w-[1.125rem] shrink-0 text-white/85" strokeWidth={1.75} aria-hidden />
+          <Mail
+            className="h-[1.125rem] w-[1.125rem] shrink-0 text-white/85"
+            strokeWidth={1.75}
+            aria-hidden
+          />
           {contactEmail}
         </a>
       </li>
